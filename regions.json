@@ -1,0 +1,2935 @@
+[
+  {
+    "id": 1,
+    "city": "Midway",
+    "region": "United States Minor Outlying Islands",
+    "timezone": "Pacific/Midway",
+    "utc_offset": "UTC-11:00"
+  },
+  {
+    "id": 2,
+    "city": "Niue",
+    "region": "Niue",
+    "timezone": "Pacific/Niue",
+    "utc_offset": "UTC-11:00"
+  },
+  {
+    "id": 3,
+    "city": "Pago Pago",
+    "region": "American Samoa",
+    "timezone": "Pacific/Pago_Pago",
+    "utc_offset": "UTC-11:00"
+  },
+  {
+    "id": 4,
+    "city": "Adak",
+    "region": "United States",
+    "timezone": "America/Adak",
+    "utc_offset": "UTC-10:00"
+  },
+  {
+    "id": 5,
+    "city": "Honolulu",
+    "region": "United States",
+    "timezone": "Pacific/Honolulu",
+    "utc_offset": "UTC-10:00"
+  },
+  {
+    "id": 6,
+    "city": "Rarotonga",
+    "region": "Cook Islands",
+    "timezone": "Pacific/Rarotonga",
+    "utc_offset": "UTC-10:00"
+  },
+  {
+    "id": 7,
+    "city": "Tahiti",
+    "region": "French Polynesia",
+    "timezone": "Pacific/Tahiti",
+    "utc_offset": "UTC-10:00"
+  },
+  {
+    "id": 8,
+    "city": "Marquesas",
+    "region": "French Polynesia",
+    "timezone": "Pacific/Marquesas",
+    "utc_offset": "UTC-9:30"
+  },
+  {
+    "id": 9,
+    "city": "Anchorage",
+    "region": "United States",
+    "timezone": "America/Anchorage",
+    "utc_offset": "UTC-9:00"
+  },
+  {
+    "id": 10,
+    "city": "Juneau",
+    "region": "United States",
+    "timezone": "America/Juneau",
+    "utc_offset": "UTC-9:00"
+  },
+  {
+    "id": 11,
+    "city": "Metlakatla",
+    "region": "United States",
+    "timezone": "America/Metlakatla",
+    "utc_offset": "UTC-9:00"
+  },
+  {
+    "id": 12,
+    "city": "Nome",
+    "region": "United States",
+    "timezone": "America/Nome",
+    "utc_offset": "UTC-9:00"
+  },
+  {
+    "id": 13,
+    "city": "Sitka",
+    "region": "United States",
+    "timezone": "America/Sitka",
+    "utc_offset": "UTC-9:00"
+  },
+  {
+    "id": 14,
+    "city": "Yakutat",
+    "region": "United States",
+    "timezone": "America/Yakutat",
+    "utc_offset": "UTC-9:00"
+  },
+  {
+    "id": 15,
+    "city": "Gambier",
+    "region": "French Polynesia",
+    "timezone": "Pacific/Gambier",
+    "utc_offset": "UTC-9:00"
+  },
+  {
+    "id": 16,
+    "city": "Los Angeles",
+    "region": "United States",
+    "timezone": "America/Los_Angeles",
+    "utc_offset": "UTC-8:00"
+  },
+  {
+    "id": 17,
+    "city": "Tijuana",
+    "region": "Mexico",
+    "timezone": "America/Tijuana",
+    "utc_offset": "UTC-8:00"
+  },
+  {
+    "id": 18,
+    "city": "Vancouver",
+    "region": "Canada",
+    "timezone": "America/Vancouver",
+    "utc_offset": "UTC-8:00"
+  },
+  {
+    "id": 19,
+    "city": "Pitcairn",
+    "region": "Pitcairn",
+    "timezone": "Pacific/Pitcairn",
+    "utc_offset": "UTC-8:00"
+  },
+  {
+    "id": 20,
+    "city": "Boise",
+    "region": "United States",
+    "timezone": "America/Boise",
+    "utc_offset": "UTC-7:00"
+  },
+  {
+    "id": 21,
+    "city": "Cambridge Bay",
+    "region": "Canada",
+    "timezone": "America/Cambridge_Bay",
+    "utc_offset": "UTC-7:00"
+  },
+  {
+    "id": 22,
+    "city": "Ciudad Juarez",
+    "region": "Mexico",
+    "timezone": "America/Ciudad_Juarez",
+    "utc_offset": "UTC-7:00"
+  },
+  {
+    "id": 23,
+    "city": "Creston",
+    "region": "Canada",
+    "timezone": "America/Creston",
+    "utc_offset": "UTC-7:00"
+  },
+  {
+    "id": 24,
+    "city": "Dawson",
+    "region": "Canada",
+    "timezone": "America/Dawson",
+    "utc_offset": "UTC-7:00"
+  },
+  {
+    "id": 25,
+    "city": "Dawson Creek",
+    "region": "Canada",
+    "timezone": "America/Dawson_Creek",
+    "utc_offset": "UTC-7:00"
+  },
+  {
+    "id": 26,
+    "city": "Denver",
+    "region": "United States",
+    "timezone": "America/Denver",
+    "utc_offset": "UTC-7:00"
+  },
+  {
+    "id": 27,
+    "city": "Edmonton",
+    "region": "Canada",
+    "timezone": "America/Edmonton",
+    "utc_offset": "UTC-7:00"
+  },
+  {
+    "id": 28,
+    "city": "Fort Nelson",
+    "region": "Canada",
+    "timezone": "America/Fort_Nelson",
+    "utc_offset": "UTC-7:00"
+  },
+  {
+    "id": 29,
+    "city": "Hermosillo",
+    "region": "Mexico",
+    "timezone": "America/Hermosillo",
+    "utc_offset": "UTC-7:00"
+  },
+  {
+    "id": 30,
+    "city": "Inuvik",
+    "region": "Canada",
+    "timezone": "America/Inuvik",
+    "utc_offset": "UTC-7:00"
+  },
+  {
+    "id": 31,
+    "city": "Mazatlan",
+    "region": "Mexico",
+    "timezone": "America/Mazatlan",
+    "utc_offset": "UTC-7:00"
+  },
+  {
+    "id": 32,
+    "city": "Phoenix",
+    "region": "United States",
+    "timezone": "America/Phoenix",
+    "utc_offset": "UTC-7:00"
+  },
+  {
+    "id": 33,
+    "city": "Whitehorse",
+    "region": "Canada",
+    "timezone": "America/Whitehorse",
+    "utc_offset": "UTC-7:00"
+  },
+  {
+    "id": 34,
+    "city": "Yellowknife",
+    "region": "Canada",
+    "timezone": "America/Yellowknife",
+    "utc_offset": "UTC-7:00"
+  },
+  {
+    "id": 35,
+    "city": "Bahia Banderas",
+    "region": "Mexico",
+    "timezone": "America/Bahia_Banderas",
+    "utc_offset": "UTC-6:00"
+  },
+  {
+    "id": 36,
+    "city": "Belize",
+    "region": "Belize",
+    "timezone": "America/Belize",
+    "utc_offset": "UTC-6:00"
+  },
+  {
+    "id": 37,
+    "city": "Chicago",
+    "region": "United States",
+    "timezone": "America/Chicago",
+    "utc_offset": "UTC-6:00"
+  },
+  {
+    "id": 38,
+    "city": "Chihuahua",
+    "region": "Mexico",
+    "timezone": "America/Chihuahua",
+    "utc_offset": "UTC-6:00"
+  },
+  {
+    "id": 39,
+    "city": "Costa Rica",
+    "region": "Costa Rica",
+    "timezone": "America/Costa_Rica",
+    "utc_offset": "UTC-6:00"
+  },
+  {
+    "id": 40,
+    "city": "El Salvador",
+    "region": "El Salvador",
+    "timezone": "America/El_Salvador",
+    "utc_offset": "UTC-6:00"
+  },
+  {
+    "id": 41,
+    "city": "Guatemala",
+    "region": "Guatemala",
+    "timezone": "America/Guatemala",
+    "utc_offset": "UTC-6:00"
+  },
+  {
+    "id": 42,
+    "city": "Indiana",
+    "region": "United States",
+    "timezone": "America/Indiana/Knox",
+    "utc_offset": "UTC-6:00"
+  },
+  {
+    "id": 43,
+    "city": "Indiana",
+    "region": "United States",
+    "timezone": "America/Indiana/Tell_City",
+    "utc_offset": "UTC-6:00"
+  },
+  {
+    "id": 44,
+    "city": "Managua",
+    "region": "Nicaragua",
+    "timezone": "America/Managua",
+    "utc_offset": "UTC-6:00"
+  },
+  {
+    "id": 45,
+    "city": "Matamoros",
+    "region": "Mexico",
+    "timezone": "America/Matamoros",
+    "utc_offset": "UTC-6:00"
+  },
+  {
+    "id": 46,
+    "city": "Menominee",
+    "region": "United States",
+    "timezone": "America/Menominee",
+    "utc_offset": "UTC-6:00"
+  },
+  {
+    "id": 47,
+    "city": "Merida",
+    "region": "Mexico",
+    "timezone": "America/Merida",
+    "utc_offset": "UTC-6:00"
+  },
+  {
+    "id": 48,
+    "city": "Mexico City",
+    "region": "Mexico",
+    "timezone": "America/Mexico_City",
+    "utc_offset": "UTC-6:00"
+  },
+  {
+    "id": 49,
+    "city": "Monterrey",
+    "region": "Mexico",
+    "timezone": "America/Monterrey",
+    "utc_offset": "UTC-6:00"
+  },
+  {
+    "id": 50,
+    "city": "North Dakota",
+    "region": "United States",
+    "timezone": "America/North_Dakota/Beulah",
+    "utc_offset": "UTC-6:00"
+  },
+  {
+    "id": 51,
+    "city": "North Dakota",
+    "region": "United States",
+    "timezone": "America/North_Dakota/Center",
+    "utc_offset": "UTC-6:00"
+  },
+  {
+    "id": 52,
+    "city": "North Dakota",
+    "region": "United States",
+    "timezone": "America/North_Dakota/New_Salem",
+    "utc_offset": "UTC-6:00"
+  },
+  {
+    "id": 53,
+    "city": "Ojinaga",
+    "region": "Mexico",
+    "timezone": "America/Ojinaga",
+    "utc_offset": "UTC-6:00"
+  },
+  {
+    "id": 54,
+    "city": "Rankin Inlet",
+    "region": "Canada",
+    "timezone": "America/Rankin_Inlet",
+    "utc_offset": "UTC-6:00"
+  },
+  {
+    "id": 55,
+    "city": "Regina",
+    "region": "Canada",
+    "timezone": "America/Regina",
+    "utc_offset": "UTC-6:00"
+  },
+  {
+    "id": 56,
+    "city": "Resolute",
+    "region": "Canada",
+    "timezone": "America/Resolute",
+    "utc_offset": "UTC-6:00"
+  },
+  {
+    "id": 57,
+    "city": "Swift Current",
+    "region": "Canada",
+    "timezone": "America/Swift_Current",
+    "utc_offset": "UTC-6:00"
+  },
+  {
+    "id": 58,
+    "city": "Tegucigalpa",
+    "region": "Honduras",
+    "timezone": "America/Tegucigalpa",
+    "utc_offset": "UTC-6:00"
+  },
+  {
+    "id": 59,
+    "city": "Winnipeg",
+    "region": "Canada",
+    "timezone": "America/Winnipeg",
+    "utc_offset": "UTC-6:00"
+  },
+  {
+    "id": 60,
+    "city": "Easter",
+    "region": "Chile",
+    "timezone": "Pacific/Easter",
+    "utc_offset": "UTC-6:00"
+  },
+  {
+    "id": 61,
+    "city": "Galapagos",
+    "region": "Ecuador",
+    "timezone": "Pacific/Galapagos",
+    "utc_offset": "UTC-6:00"
+  },
+  {
+    "id": 62,
+    "city": "Atikokan",
+    "region": "Canada",
+    "timezone": "America/Atikokan",
+    "utc_offset": "UTC-5:00"
+  },
+  {
+    "id": 63,
+    "city": "Bogota",
+    "region": "Colombia",
+    "timezone": "America/Bogota",
+    "utc_offset": "UTC-5:00"
+  },
+  {
+    "id": 64,
+    "city": "Cancun",
+    "region": "Mexico",
+    "timezone": "America/Cancun",
+    "utc_offset": "UTC-5:00"
+  },
+  {
+    "id": 65,
+    "city": "Cayman",
+    "region": "Cayman Islands",
+    "timezone": "America/Cayman",
+    "utc_offset": "UTC-5:00"
+  },
+  {
+    "id": 66,
+    "city": "Detroit",
+    "region": "United States",
+    "timezone": "America/Detroit",
+    "utc_offset": "UTC-5:00"
+  },
+  {
+    "id": 67,
+    "city": "Eirunepe",
+    "region": "Brazil",
+    "timezone": "America/Eirunepe",
+    "utc_offset": "UTC-5:00"
+  },
+  {
+    "id": 68,
+    "city": "Grand Turk",
+    "region": "Turks and Caicos Islands",
+    "timezone": "America/Grand_Turk",
+    "utc_offset": "UTC-5:00"
+  },
+  {
+    "id": 69,
+    "city": "Guayaquil",
+    "region": "Ecuador",
+    "timezone": "America/Guayaquil",
+    "utc_offset": "UTC-5:00"
+  },
+  {
+    "id": 70,
+    "city": "Havana",
+    "region": "Cuba",
+    "timezone": "America/Havana",
+    "utc_offset": "UTC-5:00"
+  },
+  {
+    "id": 71,
+    "city": "Indiana",
+    "region": "United States",
+    "timezone": "America/Indiana/Indianapolis",
+    "utc_offset": "UTC-5:00"
+  },
+  {
+    "id": 72,
+    "city": "Indiana",
+    "region": "United States",
+    "timezone": "America/Indiana/Marengo",
+    "utc_offset": "UTC-5:00"
+  },
+  {
+    "id": 73,
+    "city": "Indiana",
+    "region": "United States",
+    "timezone": "America/Indiana/Petersburg",
+    "utc_offset": "UTC-5:00"
+  },
+  {
+    "id": 74,
+    "city": "Indiana",
+    "region": "United States",
+    "timezone": "America/Indiana/Vevay",
+    "utc_offset": "UTC-5:00"
+  },
+  {
+    "id": 75,
+    "city": "Indiana",
+    "region": "United States",
+    "timezone": "America/Indiana/Vincennes",
+    "utc_offset": "UTC-5:00"
+  },
+  {
+    "id": 76,
+    "city": "Indiana",
+    "region": "United States",
+    "timezone": "America/Indiana/Winamac",
+    "utc_offset": "UTC-5:00"
+  },
+  {
+    "id": 77,
+    "city": "Iqaluit",
+    "region": "Canada",
+    "timezone": "America/Iqaluit",
+    "utc_offset": "UTC-5:00"
+  },
+  {
+    "id": 78,
+    "city": "Jamaica",
+    "region": "Jamaica",
+    "timezone": "America/Jamaica",
+    "utc_offset": "UTC-5:00"
+  },
+  {
+    "id": 79,
+    "city": "Kentucky",
+    "region": "United States",
+    "timezone": "America/Kentucky/Louisville",
+    "utc_offset": "UTC-5:00"
+  },
+  {
+    "id": 80,
+    "city": "Kentucky",
+    "region": "United States",
+    "timezone": "America/Kentucky/Monticello",
+    "utc_offset": "UTC-5:00"
+  },
+  {
+    "id": 81,
+    "city": "Lima",
+    "region": "Peru",
+    "timezone": "America/Lima",
+    "utc_offset": "UTC-5:00"
+  },
+  {
+    "id": 82,
+    "city": "Nassau",
+    "region": "Bahamas",
+    "timezone": "America/Nassau",
+    "utc_offset": "UTC-5:00"
+  },
+  {
+    "id": 83,
+    "city": "New York",
+    "region": "United States",
+    "timezone": "America/New_York",
+    "utc_offset": "UTC-5:00"
+  },
+  {
+    "id": 84,
+    "city": "Panama",
+    "region": "Panama",
+    "timezone": "America/Panama",
+    "utc_offset": "UTC-5:00"
+  },
+  {
+    "id": 85,
+    "city": "Port-au-Prince",
+    "region": "Haiti",
+    "timezone": "America/Port-au-Prince",
+    "utc_offset": "UTC-5:00"
+  },
+  {
+    "id": 86,
+    "city": "Rio Branco",
+    "region": "Brazil",
+    "timezone": "America/Rio_Branco",
+    "utc_offset": "UTC-5:00"
+  },
+  {
+    "id": 87,
+    "city": "Toronto",
+    "region": "Canada",
+    "timezone": "America/Toronto",
+    "utc_offset": "UTC-5:00"
+  },
+  {
+    "id": 88,
+    "city": "Anguilla",
+    "region": "Anguilla",
+    "timezone": "America/Anguilla",
+    "utc_offset": "UTC-4:00"
+  },
+  {
+    "id": 89,
+    "city": "Antigua",
+    "region": "Antigua and Barbuda",
+    "timezone": "America/Antigua",
+    "utc_offset": "UTC-4:00"
+  },
+  {
+    "id": 90,
+    "city": "Aruba",
+    "region": "Aruba",
+    "timezone": "America/Aruba",
+    "utc_offset": "UTC-4:00"
+  },
+  {
+    "id": 91,
+    "city": "Asuncion",
+    "region": "Paraguay",
+    "timezone": "America/Asuncion",
+    "utc_offset": "UTC-4:00"
+  },
+  {
+    "id": 92,
+    "city": "Barbados",
+    "region": "Barbados",
+    "timezone": "America/Barbados",
+    "utc_offset": "UTC-4:00"
+  },
+  {
+    "id": 93,
+    "city": "Blanc-Sablon",
+    "region": "Canada",
+    "timezone": "America/Blanc-Sablon",
+    "utc_offset": "UTC-4:00"
+  },
+  {
+    "id": 94,
+    "city": "Boa Vista",
+    "region": "Brazil",
+    "timezone": "America/Boa_Vista",
+    "utc_offset": "UTC-4:00"
+  },
+  {
+    "id": 95,
+    "city": "Campo Grande",
+    "region": "Brazil",
+    "timezone": "America/Campo_Grande",
+    "utc_offset": "UTC-4:00"
+  },
+  {
+    "id": 96,
+    "city": "Caracas",
+    "region": "Venezuela",
+    "timezone": "America/Caracas",
+    "utc_offset": "UTC-4:00"
+  },
+  {
+    "id": 97,
+    "city": "Cuiaba",
+    "region": "Brazil",
+    "timezone": "America/Cuiaba",
+    "utc_offset": "UTC-4:00"
+  },
+  {
+    "id": 98,
+    "city": "Curacao",
+    "region": "Curacao",
+    "timezone": "America/Curacao",
+    "utc_offset": "UTC-4:00"
+  },
+  {
+    "id": 99,
+    "city": "Dominica",
+    "region": "Dominican Republic",
+    "timezone": "America/Dominica",
+    "utc_offset": "UTC-4:00"
+  },
+  {
+    "id": 100,
+    "city": "Glace Bay",
+    "region": "Canada",
+    "timezone": "America/Glace_Bay",
+    "utc_offset": "UTC-4:00"
+  },
+  {
+    "id": 101,
+    "city": "Goose Bay",
+    "region": "Canada",
+    "timezone": "America/Goose_Bay",
+    "utc_offset": "UTC-4:00"
+  },
+  {
+    "id": 102,
+    "city": "Grenada",
+    "region": "Grenada",
+    "timezone": "America/Grenada",
+    "utc_offset": "UTC-4:00"
+  },
+  {
+    "id": 103,
+    "city": "Guadeloupe",
+    "region": "Guadeloupe",
+    "timezone": "America/Guadeloupe",
+    "utc_offset": "UTC-4:00"
+  },
+  {
+    "id": 104,
+    "city": "Guyana",
+    "region": "Guyana",
+    "timezone": "America/Guyana",
+    "utc_offset": "UTC-4:00"
+  },
+  {
+    "id": 105,
+    "city": "Halifax",
+    "region": "Canada",
+    "timezone": "America/Halifax",
+    "utc_offset": "UTC-4:00"
+  },
+  {
+    "id": 106,
+    "city": "Kralendijk",
+    "region": "Bonaire,Saint Eustatius and Saba",
+    "timezone": "America/Kralendijk",
+    "utc_offset": "UTC-4:00"
+  },
+  {
+    "id": 107,
+    "city": "La Paz",
+    "region": "Bolivia",
+    "timezone": "America/La_Paz",
+    "utc_offset": "UTC-4:00"
+  },
+  {
+    "id": 108,
+    "city": "Lower Princes",
+    "region": "Sint Maarten",
+    "timezone": "America/Lower_Princes",
+    "utc_offset": "UTC-4:00"
+  },
+  {
+    "id": 109,
+    "city": "Manaus",
+    "region": "Brazil",
+    "timezone": "America/Manaus",
+    "utc_offset": "UTC-4:00"
+  },
+  {
+    "id": 110,
+    "city": "Marigot",
+    "region": "Saint Martin",
+    "timezone": "America/Marigot",
+    "utc_offset": "UTC-4:00"
+  },
+  {
+    "id": 111,
+    "city": "Martinique",
+    "region": "Martinique",
+    "timezone": "America/Martinique",
+    "utc_offset": "UTC-4:00"
+  },
+  {
+    "id": 112,
+    "city": "Moncton",
+    "region": "Canada",
+    "timezone": "America/Moncton",
+    "utc_offset": "UTC-4:00"
+  },
+  {
+    "id": 113,
+    "city": "Montserrat",
+    "region": "Montserrat",
+    "timezone": "America/Montserrat",
+    "utc_offset": "UTC-4:00"
+  },
+  {
+    "id": 114,
+    "city": "Porto Velho",
+    "region": "Brazil",
+    "timezone": "America/Porto_Velho",
+    "utc_offset": "UTC-4:00"
+  },
+  {
+    "id": 115,
+    "city": "Port of Spain",
+    "region": "Trinidad and Tobago",
+    "timezone": "America/Port_of_Spain",
+    "utc_offset": "UTC-4:00"
+  },
+  {
+    "id": 116,
+    "city": "Puerto Rico",
+    "region": "Puerto Rico",
+    "timezone": "America/Puerto_Rico",
+    "utc_offset": "UTC-4:00"
+  },
+  {
+    "id": 117,
+    "city": "Santiago",
+    "region": "Chile",
+    "timezone": "America/Santiago",
+    "utc_offset": "UTC-4:00"
+  },
+  {
+    "id": 118,
+    "city": "Santo Domingo",
+    "region": "Dominican Republic",
+    "timezone": "America/Santo_Domingo",
+    "utc_offset": "UTC-4:00"
+  },
+  {
+    "id": 119,
+    "city": "St Barthelemy",
+    "region": "Saint Barthelemy",
+    "timezone": "America/St_Barthelemy",
+    "utc_offset": "UTC-4:00"
+  },
+  {
+    "id": 120,
+    "city": "St Kitts",
+    "region": "Saint Kitts and Nevis",
+    "timezone": "America/St_Kitts",
+    "utc_offset": "UTC-4:00"
+  },
+  {
+    "id": 121,
+    "city": "St Lucia",
+    "region": "Saint Lucia",
+    "timezone": "America/St_Lucia",
+    "utc_offset": "UTC-4:00"
+  },
+  {
+    "id": 122,
+    "city": "St Thomas",
+    "region": "U.S. Virgin Islands",
+    "timezone": "America/St_Thomas",
+    "utc_offset": "UTC-4:00"
+  },
+  {
+    "id": 123,
+    "city": "St Vincent",
+    "region": "Saint Vincent and the Grenadines",
+    "timezone": "America/St_Vincent",
+    "utc_offset": "UTC-4:00"
+  },
+  {
+    "id": 124,
+    "city": "Thule",
+    "region": "Greenland",
+    "timezone": "America/Thule",
+    "utc_offset": "UTC-4:00"
+  },
+  {
+    "id": 125,
+    "city": "Tortola",
+    "region": "British Virgin Islands",
+    "timezone": "America/Tortola",
+    "utc_offset": "UTC-4:00"
+  },
+  {
+    "id": 126,
+    "city": "Bermuda",
+    "region": "Bermuda",
+    "timezone": "Atlantic/Bermuda",
+    "utc_offset": "UTC-4:00"
+  },
+  {
+    "id": 127,
+    "city": "St Johns",
+    "region": "Canada",
+    "timezone": "America/St_Johns",
+    "utc_offset": "UTC-3:30"
+  },
+  {
+    "id": 128,
+    "city": "Araguaina",
+    "region": "Brazil",
+    "timezone": "America/Araguaina",
+    "utc_offset": "UTC-3:00"
+  },
+  {
+    "id": 129,
+    "city": "Argentina",
+    "region": "Argentina",
+    "timezone": "America/Argentina/Buenos_Aires",
+    "utc_offset": "UTC-3:00"
+  },
+  {
+    "id": 130,
+    "city": "Argentina",
+    "region": "Argentina",
+    "timezone": "America/Argentina/Catamarca",
+    "utc_offset": "UTC-3:00"
+  },
+  {
+    "id": 131,
+    "city": "Argentina",
+    "region": "Argentina",
+    "timezone": "America/Argentina/Cordoba",
+    "utc_offset": "UTC-3:00"
+  },
+  {
+    "id": 132,
+    "city": "Argentina",
+    "region": "Argentina",
+    "timezone": "America/Argentina/Jujuy",
+    "utc_offset": "UTC-3:00"
+  },
+  {
+    "id": 133,
+    "city": "Argentina",
+    "region": "Argentina",
+    "timezone": "America/Argentina/La_Rioja",
+    "utc_offset": "UTC-3:00"
+  },
+  {
+    "id": 134,
+    "city": "Argentina",
+    "region": "Argentina",
+    "timezone": "America/Argentina/Mendoza",
+    "utc_offset": "UTC-3:00"
+  },
+  {
+    "id": 135,
+    "city": "Argentina",
+    "region": "Argentina",
+    "timezone": "America/Argentina/Rio_Gallegos",
+    "utc_offset": "UTC-3:00"
+  },
+  {
+    "id": 136,
+    "city": "Argentina",
+    "region": "Argentina",
+    "timezone": "America/Argentina/Salta",
+    "utc_offset": "UTC-3:00"
+  },
+  {
+    "id": 137,
+    "city": "Argentina",
+    "region": "Argentina",
+    "timezone": "America/Argentina/San_Juan",
+    "utc_offset": "UTC-3:00"
+  },
+  {
+    "id": 138,
+    "city": "Argentina",
+    "region": "Argentina",
+    "timezone": "America/Argentina/San_Luis",
+    "utc_offset": "UTC-3:00"
+  },
+  {
+    "id": 139,
+    "city": "Argentina",
+    "region": "Argentina",
+    "timezone": "America/Argentina/Tucuman",
+    "utc_offset": "UTC-3:00"
+  },
+  {
+    "id": 140,
+    "city": "Argentina",
+    "region": "Argentina",
+    "timezone": "America/Argentina/Ushuaia",
+    "utc_offset": "UTC-3:00"
+  },
+  {
+    "id": 141,
+    "city": "Bahia",
+    "region": "Brazil",
+    "timezone": "America/Bahia",
+    "utc_offset": "UTC-3:00"
+  },
+  {
+    "id": 142,
+    "city": "Belem",
+    "region": "Brazil",
+    "timezone": "America/Belem",
+    "utc_offset": "UTC-3:00"
+  },
+  {
+    "id": 143,
+    "city": "Cayenne",
+    "region": "French Guiana",
+    "timezone": "America/Cayenne",
+    "utc_offset": "UTC-3:00"
+  },
+  {
+    "id": 144,
+    "city": "Fortaleza",
+    "region": "Brazil",
+    "timezone": "America/Fortaleza",
+    "utc_offset": "UTC-3:00"
+  },
+  {
+    "id": 145,
+    "city": "Maceio",
+    "region": "Brazil",
+    "timezone": "America/Maceio",
+    "utc_offset": "UTC-3:00"
+  },
+  {
+    "id": 146,
+    "city": "Miquelon",
+    "region": "Saint Pierre and Miquelon",
+    "timezone": "America/Miquelon",
+    "utc_offset": "UTC-3:00"
+  },
+  {
+    "id": 147,
+    "city": "Montevideo",
+    "region": "Uruguay",
+    "timezone": "America/Montevideo",
+    "utc_offset": "UTC-3:00"
+  },
+  {
+    "id": 148,
+    "city": "Nuuk",
+    "region": "Greenland",
+    "timezone": "America/Nuuk",
+    "utc_offset": "UTC-3:00"
+  },
+  {
+    "id": 149,
+    "city": "Paramaribo",
+    "region": "Suriname",
+    "timezone": "America/Paramaribo",
+    "utc_offset": "UTC-3:00"
+  },
+  {
+    "id": 150,
+    "city": "Punta Arenas",
+    "region": "Chile",
+    "timezone": "America/Punta_Arenas",
+    "utc_offset": "UTC-3:00"
+  },
+  {
+    "id": 151,
+    "city": "Recife",
+    "region": "Brazil",
+    "timezone": "America/Recife",
+    "utc_offset": "UTC-3:00"
+  },
+  {
+    "id": 152,
+    "city": "Santarem",
+    "region": "Brazil",
+    "timezone": "America/Santarem",
+    "utc_offset": "UTC-3:00"
+  },
+  {
+    "id": 153,
+    "city": "Sao Paulo",
+    "region": "Brazil",
+    "timezone": "America/Sao_Paulo",
+    "utc_offset": "UTC-3:00"
+  },
+  {
+    "id": 154,
+    "city": "Palmer",
+    "region": "Antarctica",
+    "timezone": "Antarctica/Palmer",
+    "utc_offset": "UTC-3:00"
+  },
+  {
+    "id": 155,
+    "city": "Rothera",
+    "region": "Antarctica",
+    "timezone": "Antarctica/Rothera",
+    "utc_offset": "UTC-3:00"
+  },
+  {
+    "id": 156,
+    "city": "Stanley",
+    "region": "Falkland Islands",
+    "timezone": "Atlantic/Stanley",
+    "utc_offset": "UTC-3:00"
+  },
+  {
+    "id": 157,
+    "city": "Noronha",
+    "region": "Brazil",
+    "timezone": "America/Noronha",
+    "utc_offset": "UTC-2:00"
+  },
+  {
+    "id": 158,
+    "city": "South Georgia",
+    "region": "South Georgia and the South Sandwich Islands",
+    "timezone": "Atlantic/South_Georgia",
+    "utc_offset": "UTC-2:00"
+  },
+  {
+    "id": 159,
+    "city": "Scoresbysund",
+    "region": "Greenland",
+    "timezone": "America/Scoresbysund",
+    "utc_offset": "UTC-1:00"
+  },
+  {
+    "id": 160,
+    "city": "Azores",
+    "region": "Portugal",
+    "timezone": "Atlantic/Azores",
+    "utc_offset": "UTC-1:00"
+  },
+  {
+    "id": 161,
+    "city": "Cape Verde",
+    "region": "Cabo Verde",
+    "timezone": "Atlantic/Cape_Verde",
+    "utc_offset": "UTC-1:00"
+  },
+  {
+    "id": 162,
+    "city": "Abidjan",
+    "region": "Ivory Coast",
+    "timezone": "Africa/Abidjan",
+    "utc_offset": "UTC+0:00"
+  },
+  {
+    "id": 163,
+    "city": "Accra",
+    "region": "Ghana",
+    "timezone": "Africa/Accra",
+    "utc_offset": "UTC+0:00"
+  },
+  {
+    "id": 164,
+    "city": "Bamako",
+    "region": "Mali",
+    "timezone": "Africa/Bamako",
+    "utc_offset": "UTC+0:00"
+  },
+  {
+    "id": 165,
+    "city": "Banjul",
+    "region": "Gambia",
+    "timezone": "Africa/Banjul",
+    "utc_offset": "UTC+0:00"
+  },
+  {
+    "id": 166,
+    "city": "Bissau",
+    "region": "Guinea-Bissau",
+    "timezone": "Africa/Bissau",
+    "utc_offset": "UTC+0:00"
+  },
+  {
+    "id": 167,
+    "city": "Casablanca",
+    "region": "Morocco",
+    "timezone": "Africa/Casablanca",
+    "utc_offset": "UTC+0:00"
+  },
+  {
+    "id": 168,
+    "city": "Conakry",
+    "region": "Guinea",
+    "timezone": "Africa/Conakry",
+    "utc_offset": "UTC+0:00"
+  },
+  {
+    "id": 169,
+    "city": "Dakar",
+    "region": "Senegal",
+    "timezone": "Africa/Dakar",
+    "utc_offset": "UTC+0:00"
+  },
+  {
+    "id": 170,
+    "city": "El Aaiun",
+    "region": "Western Sahara",
+    "timezone": "Africa/El_Aaiun",
+    "utc_offset": "UTC+0:00"
+  },
+  {
+    "id": 171,
+    "city": "Freetown",
+    "region": "Sierra Leone",
+    "timezone": "Africa/Freetown",
+    "utc_offset": "UTC+0:00"
+  },
+  {
+    "id": 172,
+    "city": "Lome",
+    "region": "Togo",
+    "timezone": "Africa/Lome",
+    "utc_offset": "UTC+0:00"
+  },
+  {
+    "id": 173,
+    "city": "Monrovia",
+    "region": "Liberia",
+    "timezone": "Africa/Monrovia",
+    "utc_offset": "UTC+0:00"
+  },
+  {
+    "id": 174,
+    "city": "Nouakchott",
+    "region": "Mauritania",
+    "timezone": "Africa/Nouakchott",
+    "utc_offset": "UTC+0:00"
+  },
+  {
+    "id": 175,
+    "city": "Ouagadougou",
+    "region": "Burkina Faso",
+    "timezone": "Africa/Ouagadougou",
+    "utc_offset": "UTC+0:00"
+  },
+  {
+    "id": 176,
+    "city": "Sao Tome",
+    "region": "Sao Tome and Principe",
+    "timezone": "Africa/Sao_Tome",
+    "utc_offset": "UTC+0:00"
+  },
+  {
+    "id": 177,
+    "city": "Danmarkshavn",
+    "region": "Greenland",
+    "timezone": "America/Danmarkshavn",
+    "utc_offset": "UTC+0:00"
+  },
+  {
+    "id": 178,
+    "city": "Troll",
+    "region": "Antarctica",
+    "timezone": "Antarctica/Troll",
+    "utc_offset": "UTC+0:00"
+  },
+  {
+    "id": 179,
+    "city": "Canary",
+    "region": "Spain",
+    "timezone": "Atlantic/Canary",
+    "utc_offset": "UTC+0:00"
+  },
+  {
+    "id": 180,
+    "city": "Faroe",
+    "region": "Faroe Islands",
+    "timezone": "Atlantic/Faroe",
+    "utc_offset": "UTC+0:00"
+  },
+  {
+    "id": 181,
+    "city": "Madeira",
+    "region": "Portugal",
+    "timezone": "Atlantic/Madeira",
+    "utc_offset": "UTC+0:00"
+  },
+  {
+    "id": 182,
+    "city": "Reykjavik",
+    "region": "Iceland",
+    "timezone": "Atlantic/Reykjavik",
+    "utc_offset": "UTC+0:00"
+  },
+  {
+    "id": 183,
+    "city": "St Helena",
+    "region": "Saint Helena",
+    "timezone": "Atlantic/St_Helena",
+    "utc_offset": "UTC+0:00"
+  },
+  {
+    "id": 184,
+    "city": "Dublin",
+    "region": "Ireland",
+    "timezone": "Europe/Dublin",
+    "utc_offset": "UTC+0:00"
+  },
+  {
+    "id": 185,
+    "city": "Guernsey",
+    "region": "Guernsey",
+    "timezone": "Europe/Guernsey",
+    "utc_offset": "UTC+0:00"
+  },
+  {
+    "id": 186,
+    "city": "Isle of Man",
+    "region": "Isle of Man",
+    "timezone": "Europe/Isle_of_Man",
+    "utc_offset": "UTC+0:00"
+  },
+  {
+    "id": 187,
+    "city": "Jersey",
+    "region": "Jersey",
+    "timezone": "Europe/Jersey",
+    "utc_offset": "UTC+0:00"
+  },
+  {
+    "id": 188,
+    "city": "Lisbon",
+    "region": "Portugal",
+    "timezone": "Europe/Lisbon",
+    "utc_offset": "UTC+0:00"
+  },
+  {
+    "id": 189,
+    "city": "London",
+    "region": "United Kingdom",
+    "timezone": "Europe/London",
+    "utc_offset": "UTC+0:00"
+  },
+  {
+    "id": 190,
+    "city": "Algiers",
+    "region": "Algeria",
+    "timezone": "Africa/Algiers",
+    "utc_offset": "UTC+1:00"
+  },
+  {
+    "id": 191,
+    "city": "Bangui",
+    "region": "Central African Republic",
+    "timezone": "Africa/Bangui",
+    "utc_offset": "UTC+1:00"
+  },
+  {
+    "id": 192,
+    "city": "Brazzaville",
+    "region": "Republic of the Congo",
+    "timezone": "Africa/Brazzaville",
+    "utc_offset": "UTC+1:00"
+  },
+  {
+    "id": 193,
+    "city": "Ceuta",
+    "region": "Spain",
+    "timezone": "Africa/Ceuta",
+    "utc_offset": "UTC+1:00"
+  },
+  {
+    "id": 194,
+    "city": "Douala",
+    "region": "Cameroon",
+    "timezone": "Africa/Douala",
+    "utc_offset": "UTC+1:00"
+  },
+  {
+    "id": 195,
+    "city": "Kinshasa",
+    "region": "Democratic Republic of the Congo",
+    "timezone": "Africa/Kinshasa",
+    "utc_offset": "UTC+1:00"
+  },
+  {
+    "id": 196,
+    "city": "Lagos",
+    "region": "Nigeria",
+    "timezone": "Africa/Lagos",
+    "utc_offset": "UTC+1:00"
+  },
+  {
+    "id": 197,
+    "city": "Libreville",
+    "region": "Gabon",
+    "timezone": "Africa/Libreville",
+    "utc_offset": "UTC+1:00"
+  },
+  {
+    "id": 198,
+    "city": "Luanda",
+    "region": "Angola",
+    "timezone": "Africa/Luanda",
+    "utc_offset": "UTC+1:00"
+  },
+  {
+    "id": 199,
+    "city": "Malabo",
+    "region": "Equatorial Guinea",
+    "timezone": "Africa/Malabo",
+    "utc_offset": "UTC+1:00"
+  },
+  {
+    "id": 200,
+    "city": "Ndjamena",
+    "region": "Chad",
+    "timezone": "Africa/Ndjamena",
+    "utc_offset": "UTC+1:00"
+  },
+  {
+    "id": 201,
+    "city": "Niamey",
+    "region": "Niger",
+    "timezone": "Africa/Niamey",
+    "utc_offset": "UTC+1:00"
+  },
+  {
+    "id": 202,
+    "city": "Porto-Novo",
+    "region": "Benin",
+    "timezone": "Africa/Porto-Novo",
+    "utc_offset": "UTC+1:00"
+  },
+  {
+    "id": 203,
+    "city": "Tunis",
+    "region": "Tunisia",
+    "timezone": "Africa/Tunis",
+    "utc_offset": "UTC+1:00"
+  },
+  {
+    "id": 204,
+    "city": "Windhoek",
+    "region": "Namibia",
+    "timezone": "Africa/Windhoek",
+    "utc_offset": "UTC+1:00"
+  },
+  {
+    "id": 205,
+    "city": "Longyearbyen",
+    "region": "Svalbard and Jan Mayen",
+    "timezone": "Arctic/Longyearbyen",
+    "utc_offset": "UTC+1:00"
+  },
+  {
+    "id": 206,
+    "city": "Amsterdam",
+    "region": "Netherlands",
+    "timezone": "Europe/Amsterdam",
+    "utc_offset": "UTC+1:00"
+  },
+  {
+    "id": 207,
+    "city": "Andorra",
+    "region": "Andorra",
+    "timezone": "Europe/Andorra",
+    "utc_offset": "UTC+1:00"
+  },
+  {
+    "id": 208,
+    "city": "Belgrade",
+    "region": "Serbia",
+    "timezone": "Europe/Belgrade",
+    "utc_offset": "UTC+1:00"
+  },
+  {
+    "id": 209,
+    "city": "Berlin",
+    "region": "Germany",
+    "timezone": "Europe/Berlin",
+    "utc_offset": "UTC+1:00"
+  },
+  {
+    "id": 210,
+    "city": "Bratislava",
+    "region": "Slovakia",
+    "timezone": "Europe/Bratislava",
+    "utc_offset": "UTC+1:00"
+  },
+  {
+    "id": 211,
+    "city": "Brussels",
+    "region": "Belgium",
+    "timezone": "Europe/Brussels",
+    "utc_offset": "UTC+1:00"
+  },
+  {
+    "id": 212,
+    "city": "Budapest",
+    "region": "Hungary",
+    "timezone": "Europe/Budapest",
+    "utc_offset": "UTC+1:00"
+  },
+  {
+    "id": 213,
+    "city": "Busingen",
+    "region": "Germany",
+    "timezone": "Europe/Busingen",
+    "utc_offset": "UTC+1:00"
+  },
+  {
+    "id": 214,
+    "city": "Copenhagen",
+    "region": "Denmark",
+    "timezone": "Europe/Copenhagen",
+    "utc_offset": "UTC+1:00"
+  },
+  {
+    "id": 215,
+    "city": "Gibraltar",
+    "region": "Gibraltar",
+    "timezone": "Europe/Gibraltar",
+    "utc_offset": "UTC+1:00"
+  },
+  {
+    "id": 216,
+    "city": "Ljubljana",
+    "region": "Slovenia",
+    "timezone": "Europe/Ljubljana",
+    "utc_offset": "UTC+1:00"
+  },
+  {
+    "id": 217,
+    "city": "Luxembourg",
+    "region": "Luxembourg",
+    "timezone": "Europe/Luxembourg",
+    "utc_offset": "UTC+1:00"
+  },
+  {
+    "id": 218,
+    "city": "Madrid",
+    "region": "Spain",
+    "timezone": "Europe/Madrid",
+    "utc_offset": "UTC+1:00"
+  },
+  {
+    "id": 219,
+    "city": "Malta",
+    "region": "Malta",
+    "timezone": "Europe/Malta",
+    "utc_offset": "UTC+1:00"
+  },
+  {
+    "id": 220,
+    "city": "Monaco",
+    "region": "Monaco",
+    "timezone": "Europe/Monaco",
+    "utc_offset": "UTC+1:00"
+  },
+  {
+    "id": 221,
+    "city": "Oslo",
+    "region": "Norway",
+    "timezone": "Europe/Oslo",
+    "utc_offset": "UTC+1:00"
+  },
+  {
+    "id": 222,
+    "city": "Paris",
+    "region": "France",
+    "timezone": "Europe/Paris",
+    "utc_offset": "UTC+1:00"
+  },
+  {
+    "id": 223,
+    "city": "Podgorica",
+    "region": "Montenegro",
+    "timezone": "Europe/Podgorica",
+    "utc_offset": "UTC+1:00"
+  },
+  {
+    "id": 224,
+    "city": "Prague",
+    "region": "Czechia",
+    "timezone": "Europe/Prague",
+    "utc_offset": "UTC+1:00"
+  },
+  {
+    "id": 225,
+    "city": "Rome",
+    "region": "Italy",
+    "timezone": "Europe/Rome",
+    "utc_offset": "UTC+1:00"
+  },
+  {
+    "id": 226,
+    "city": "San Marino",
+    "region": "San Marino",
+    "timezone": "Europe/San_Marino",
+    "utc_offset": "UTC+1:00"
+  },
+  {
+    "id": 227,
+    "city": "Sarajevo",
+    "region": "Bosnia and Herzegovina",
+    "timezone": "Europe/Sarajevo",
+    "utc_offset": "UTC+1:00"
+  },
+  {
+    "id": 228,
+    "city": "Skopje",
+    "region": "North Macedonia",
+    "timezone": "Europe/Skopje",
+    "utc_offset": "UTC+1:00"
+  },
+  {
+    "id": 229,
+    "city": "Stockholm",
+    "region": "Sweden",
+    "timezone": "Europe/Stockholm",
+    "utc_offset": "UTC+1:00"
+  },
+  {
+    "id": 230,
+    "city": "Tirane",
+    "region": "Albania",
+    "timezone": "Europe/Tirane",
+    "utc_offset": "UTC+1:00"
+  },
+  {
+    "id": 231,
+    "city": "Vaduz",
+    "region": "Liechtenstein",
+    "timezone": "Europe/Vaduz",
+    "utc_offset": "UTC+1:00"
+  },
+  {
+    "id": 232,
+    "city": "Vatican",
+    "region": "Vatican",
+    "timezone": "Europe/Vatican",
+    "utc_offset": "UTC+1:00"
+  },
+  {
+    "id": 233,
+    "city": "Vienna",
+    "region": "Austria",
+    "timezone": "Europe/Vienna",
+    "utc_offset": "UTC+1:00"
+  },
+  {
+    "id": 234,
+    "city": "Warsaw",
+    "region": "Poland",
+    "timezone": "Europe/Warsaw",
+    "utc_offset": "UTC+1:00"
+  },
+  {
+    "id": 235,
+    "city": "Zagreb",
+    "region": "Croatia",
+    "timezone": "Europe/Zagreb",
+    "utc_offset": "UTC+1:00"
+  },
+  {
+    "id": 236,
+    "city": "Zurich",
+    "region": "Switzerland",
+    "timezone": "Europe/Zurich",
+    "utc_offset": "UTC+1:00"
+  },
+  {
+    "id": 237,
+    "city": "Blantyre",
+    "region": "Malawi",
+    "timezone": "Africa/Blantyre",
+    "utc_offset": "UTC+2:00"
+  },
+  {
+    "id": 238,
+    "city": "Bujumbura",
+    "region": "Burundi",
+    "timezone": "Africa/Bujumbura",
+    "utc_offset": "UTC+2:00"
+  },
+  {
+    "id": 239,
+    "city": "Cairo",
+    "region": "Egypt",
+    "timezone": "Africa/Cairo",
+    "utc_offset": "UTC+2:00"
+  },
+  {
+    "id": 240,
+    "city": "Gaborone",
+    "region": "Botswana",
+    "timezone": "Africa/Gaborone",
+    "utc_offset": "UTC+2:00"
+  },
+  {
+    "id": 241,
+    "city": "Harare",
+    "region": "Zimbabwe",
+    "timezone": "Africa/Harare",
+    "utc_offset": "UTC+2:00"
+  },
+  {
+    "id": 242,
+    "city": "Johannesburg",
+    "region": "South Africa",
+    "timezone": "Africa/Johannesburg",
+    "utc_offset": "UTC+2:00"
+  },
+  {
+    "id": 243,
+    "city": "Juba",
+    "region": "South Sudan",
+    "timezone": "Africa/Juba",
+    "utc_offset": "UTC+2:00"
+  },
+  {
+    "id": 244,
+    "city": "Khartoum",
+    "region": "Sudan",
+    "timezone": "Africa/Khartoum",
+    "utc_offset": "UTC+2:00"
+  },
+  {
+    "id": 245,
+    "city": "Kigali",
+    "region": "Rwanda",
+    "timezone": "Africa/Kigali",
+    "utc_offset": "UTC+2:00"
+  },
+  {
+    "id": 246,
+    "city": "Lubumbashi",
+    "region": "Democratic Republic of the Congo",
+    "timezone": "Africa/Lubumbashi",
+    "utc_offset": "UTC+2:00"
+  },
+  {
+    "id": 247,
+    "city": "Lusaka",
+    "region": "Zambia",
+    "timezone": "Africa/Lusaka",
+    "utc_offset": "UTC+2:00"
+  },
+  {
+    "id": 248,
+    "city": "Maputo",
+    "region": "Mozambique",
+    "timezone": "Africa/Maputo",
+    "utc_offset": "UTC+2:00"
+  },
+  {
+    "id": 249,
+    "city": "Maseru",
+    "region": "Lesotho",
+    "timezone": "Africa/Maseru",
+    "utc_offset": "UTC+2:00"
+  },
+  {
+    "id": 250,
+    "city": "Mbabane",
+    "region": "Eswatini",
+    "timezone": "Africa/Mbabane",
+    "utc_offset": "UTC+2:00"
+  },
+  {
+    "id": 251,
+    "city": "Tripoli",
+    "region": "Libya",
+    "timezone": "Africa/Tripoli",
+    "utc_offset": "UTC+2:00"
+  },
+  {
+    "id": 252,
+    "city": "Beirut",
+    "region": "Lebanon",
+    "timezone": "Asia/Beirut",
+    "utc_offset": "UTC+2:00"
+  },
+  {
+    "id": 253,
+    "city": "Famagusta",
+    "region": "Cyprus",
+    "timezone": "Asia/Famagusta",
+    "utc_offset": "UTC+2:00"
+  },
+  {
+    "id": 254,
+    "city": "Gaza",
+    "region": "Palestinian Territory",
+    "timezone": "Asia/Gaza",
+    "utc_offset": "UTC+2:00"
+  },
+  {
+    "id": 255,
+    "city": "Hebron",
+    "region": "Palestinian Territory",
+    "timezone": "Asia/Hebron",
+    "utc_offset": "UTC+2:00"
+  },
+  {
+    "id": 256,
+    "city": "Jerusalem",
+    "region": "Israel",
+    "timezone": "Asia/Jerusalem",
+    "utc_offset": "UTC+2:00"
+  },
+  {
+    "id": 257,
+    "city": "Nicosia",
+    "region": "Cyprus",
+    "timezone": "Asia/Nicosia",
+    "utc_offset": "UTC+2:00"
+  },
+  {
+    "id": 258,
+    "city": "Athens",
+    "region": "Greece",
+    "timezone": "Europe/Athens",
+    "utc_offset": "UTC+2:00"
+  },
+  {
+    "id": 259,
+    "city": "Bucharest",
+    "region": "Romania",
+    "timezone": "Europe/Bucharest",
+    "utc_offset": "UTC+2:00"
+  },
+  {
+    "id": 260,
+    "city": "Chisinau",
+    "region": "Moldova",
+    "timezone": "Europe/Chisinau",
+    "utc_offset": "UTC+2:00"
+  },
+  {
+    "id": 261,
+    "city": "Helsinki",
+    "region": "Finland",
+    "timezone": "Europe/Helsinki",
+    "utc_offset": "UTC+2:00"
+  },
+  {
+    "id": 262,
+    "city": "Kaliningrad",
+    "region": "Russia",
+    "timezone": "Europe/Kaliningrad",
+    "utc_offset": "UTC+2:00"
+  },
+  {
+    "id": 263,
+    "city": "Kyiv",
+    "region": "Ukraine",
+    "timezone": "Europe/Kyiv",
+    "utc_offset": "UTC+2:00"
+  },
+  {
+    "id": 264,
+    "city": "Mariehamn",
+    "region": "Aland Islands",
+    "timezone": "Europe/Mariehamn",
+    "utc_offset": "UTC+2:00"
+  },
+  {
+    "id": 265,
+    "city": "Riga",
+    "region": "Latvia",
+    "timezone": "Europe/Riga",
+    "utc_offset": "UTC+2:00"
+  },
+  {
+    "id": 266,
+    "city": "Sofia",
+    "region": "Bulgaria",
+    "timezone": "Europe/Sofia",
+    "utc_offset": "UTC+2:00"
+  },
+  {
+    "id": 267,
+    "city": "Tallinn",
+    "region": "Estonia",
+    "timezone": "Europe/Tallinn",
+    "utc_offset": "UTC+2:00"
+  },
+  {
+    "id": 268,
+    "city": "Vilnius",
+    "region": "Lithuania",
+    "timezone": "Europe/Vilnius",
+    "utc_offset": "UTC+2:00"
+  },
+  {
+    "id": 269,
+    "city": "Addis Ababa",
+    "region": "Ethiopia",
+    "timezone": "Africa/Addis_Ababa",
+    "utc_offset": "UTC+3:00"
+  },
+  {
+    "id": 270,
+    "city": "Asmara",
+    "region": "Eritrea",
+    "timezone": "Africa/Asmara",
+    "utc_offset": "UTC+3:00"
+  },
+  {
+    "id": 271,
+    "city": "Dar es Salaam",
+    "region": "Tanzania",
+    "timezone": "Africa/Dar_es_Salaam",
+    "utc_offset": "UTC+3:00"
+  },
+  {
+    "id": 272,
+    "city": "Djibouti",
+    "region": "Djibouti",
+    "timezone": "Africa/Djibouti",
+    "utc_offset": "UTC+3:00"
+  },
+  {
+    "id": 273,
+    "city": "Kampala",
+    "region": "Uganda",
+    "timezone": "Africa/Kampala",
+    "utc_offset": "UTC+3:00"
+  },
+  {
+    "id": 274,
+    "city": "Mogadishu",
+    "region": "Somalia",
+    "timezone": "Africa/Mogadishu",
+    "utc_offset": "UTC+3:00"
+  },
+  {
+    "id": 275,
+    "city": "Nairobi",
+    "region": "Kenya",
+    "timezone": "Africa/Nairobi",
+    "utc_offset": "UTC+3:00"
+  },
+  {
+    "id": 276,
+    "city": "Syowa",
+    "region": "Antarctica",
+    "timezone": "Antarctica/Syowa",
+    "utc_offset": "UTC+3:00"
+  },
+  {
+    "id": 277,
+    "city": "Aden",
+    "region": "Yemen",
+    "timezone": "Asia/Aden",
+    "utc_offset": "UTC+3:00"
+  },
+  {
+    "id": 278,
+    "city": "Amman",
+    "region": "Jordan",
+    "timezone": "Asia/Amman",
+    "utc_offset": "UTC+3:00"
+  },
+  {
+    "id": 279,
+    "city": "Baghdad",
+    "region": "Iraq",
+    "timezone": "Asia/Baghdad",
+    "utc_offset": "UTC+3:00"
+  },
+  {
+    "id": 280,
+    "city": "Bahrain",
+    "region": "Bahrain",
+    "timezone": "Asia/Bahrain",
+    "utc_offset": "UTC+3:00"
+  },
+  {
+    "id": 281,
+    "city": "Damascus",
+    "region": "Syria",
+    "timezone": "Asia/Damascus",
+    "utc_offset": "UTC+3:00"
+  },
+  {
+    "id": 282,
+    "city": "Kuwait",
+    "region": "Kuwait",
+    "timezone": "Asia/Kuwait",
+    "utc_offset": "UTC+3:00"
+  },
+  {
+    "id": 283,
+    "city": "Qatar",
+    "region": "Qatar",
+    "timezone": "Asia/Qatar",
+    "utc_offset": "UTC+3:00"
+  },
+  {
+    "id": 284,
+    "city": "Riyadh",
+    "region": "Saudi Arabia",
+    "timezone": "Asia/Riyadh",
+    "utc_offset": "UTC+3:00"
+  },
+  {
+    "id": 285,
+    "city": "Istanbul",
+    "region": "Turkey",
+    "timezone": "Europe/Istanbul",
+    "utc_offset": "UTC+3:00"
+  },
+  {
+    "id": 286,
+    "city": "Kirov",
+    "region": "Russia",
+    "timezone": "Europe/Kirov",
+    "utc_offset": "UTC+3:00"
+  },
+  {
+    "id": 287,
+    "city": "Minsk",
+    "region": "Belarus",
+    "timezone": "Europe/Minsk",
+    "utc_offset": "UTC+3:00"
+  },
+  {
+    "id": 288,
+    "city": "Moscow",
+    "region": "Russia",
+    "timezone": "Europe/Moscow",
+    "utc_offset": "UTC+3:00"
+  },
+  {
+    "id": 289,
+    "city": "Simferopol",
+    "region": "Ukraine",
+    "timezone": "Europe/Simferopol",
+    "utc_offset": "UTC+3:00"
+  },
+  {
+    "id": 290,
+    "city": "Volgograd",
+    "region": "Russia",
+    "timezone": "Europe/Volgograd",
+    "utc_offset": "UTC+3:00"
+  },
+  {
+    "id": 291,
+    "city": "Antananarivo",
+    "region": "Madagascar",
+    "timezone": "Indian/Antananarivo",
+    "utc_offset": "UTC+3:00"
+  },
+  {
+    "id": 292,
+    "city": "Comoro",
+    "region": "Comoros",
+    "timezone": "Indian/Comoro",
+    "utc_offset": "UTC+3:00"
+  },
+  {
+    "id": 293,
+    "city": "Mayotte",
+    "region": "Mayotte",
+    "timezone": "Indian/Mayotte",
+    "utc_offset": "UTC+3:00"
+  },
+  {
+    "id": 294,
+    "city": "Tehran",
+    "region": "Iran",
+    "timezone": "Asia/Tehran",
+    "utc_offset": "UTC+3:30"
+  },
+  {
+    "id": 295,
+    "city": "Baku",
+    "region": "Azerbaijan",
+    "timezone": "Asia/Baku",
+    "utc_offset": "UTC+4:00"
+  },
+  {
+    "id": 296,
+    "city": "Dubai",
+    "region": "United Arab Emirates",
+    "timezone": "Asia/Dubai",
+    "utc_offset": "UTC+4:00"
+  },
+  {
+    "id": 297,
+    "city": "Muscat",
+    "region": "Oman",
+    "timezone": "Asia/Muscat",
+    "utc_offset": "UTC+4:00"
+  },
+  {
+    "id": 298,
+    "city": "Tbilisi",
+    "region": "Georgia",
+    "timezone": "Asia/Tbilisi",
+    "utc_offset": "UTC+4:00"
+  },
+  {
+    "id": 299,
+    "city": "Yerevan",
+    "region": "Armenia",
+    "timezone": "Asia/Yerevan",
+    "utc_offset": "UTC+4:00"
+  },
+  {
+    "id": 300,
+    "city": "Astrakhan",
+    "region": "Russia",
+    "timezone": "Europe/Astrakhan",
+    "utc_offset": "UTC+4:00"
+  },
+  {
+    "id": 301,
+    "city": "Samara",
+    "region": "Russia",
+    "timezone": "Europe/Samara",
+    "utc_offset": "UTC+4:00"
+  },
+  {
+    "id": 302,
+    "city": "Saratov",
+    "region": "Russia",
+    "timezone": "Europe/Saratov",
+    "utc_offset": "UTC+4:00"
+  },
+  {
+    "id": 303,
+    "city": "Ulyanovsk",
+    "region": "Russia",
+    "timezone": "Europe/Ulyanovsk",
+    "utc_offset": "UTC+4:00"
+  },
+  {
+    "id": 304,
+    "city": "Mahe",
+    "region": "Seychelles",
+    "timezone": "Indian/Mahe",
+    "utc_offset": "UTC+4:00"
+  },
+  {
+    "id": 305,
+    "city": "Mauritius",
+    "region": "Mauritius",
+    "timezone": "Indian/Mauritius",
+    "utc_offset": "UTC+4:00"
+  },
+  {
+    "id": 306,
+    "city": "Reunion",
+    "region": "Reunion",
+    "timezone": "Indian/Reunion",
+    "utc_offset": "UTC+4:00"
+  },
+  {
+    "id": 307,
+    "city": "Kabul",
+    "region": "Afghanistan",
+    "timezone": "Asia/Kabul",
+    "utc_offset": "UTC+4:30"
+  },
+  {
+    "id": 308,
+    "city": "Mawson",
+    "region": "Antarctica",
+    "timezone": "Antarctica/Mawson",
+    "utc_offset": "UTC+5:00"
+  },
+  {
+    "id": 309,
+    "city": "Aqtau",
+    "region": "Kazakhstan",
+    "timezone": "Asia/Aqtau",
+    "utc_offset": "UTC+5:00"
+  },
+  {
+    "id": 310,
+    "city": "Aqtobe",
+    "region": "Kazakhstan",
+    "timezone": "Asia/Aqtobe",
+    "utc_offset": "UTC+5:00"
+  },
+  {
+    "id": 311,
+    "city": "Ashgabat",
+    "region": "Turkmenistan",
+    "timezone": "Asia/Ashgabat",
+    "utc_offset": "UTC+5:00"
+  },
+  {
+    "id": 312,
+    "city": "Atyrau",
+    "region": "Kazakhstan",
+    "timezone": "Asia/Atyrau",
+    "utc_offset": "UTC+5:00"
+  },
+  {
+    "id": 313,
+    "city": "Dushanbe",
+    "region": "Tajikistan",
+    "timezone": "Asia/Dushanbe",
+    "utc_offset": "UTC+5:00"
+  },
+  {
+    "id": 314,
+    "city": "Karachi",
+    "region": "Pakistan",
+    "timezone": "Asia/Karachi",
+    "utc_offset": "UTC+5:00"
+  },
+  {
+    "id": 315,
+    "city": "Oral",
+    "region": "Kazakhstan",
+    "timezone": "Asia/Oral",
+    "utc_offset": "UTC+5:00"
+  },
+  {
+    "id": 316,
+    "city": "Qyzylorda",
+    "region": "Kazakhstan",
+    "timezone": "Asia/Qyzylorda",
+    "utc_offset": "UTC+5:00"
+  },
+  {
+    "id": 317,
+    "city": "Samarkand",
+    "region": "Uzbekistan",
+    "timezone": "Asia/Samarkand",
+    "utc_offset": "UTC+5:00"
+  },
+  {
+    "id": 318,
+    "city": "Tashkent",
+    "region": "Uzbekistan",
+    "timezone": "Asia/Tashkent",
+    "utc_offset": "UTC+5:00"
+  },
+  {
+    "id": 319,
+    "city": "Yekaterinburg",
+    "region": "Russia",
+    "timezone": "Asia/Yekaterinburg",
+    "utc_offset": "UTC+5:00"
+  },
+  {
+    "id": 320,
+    "city": "Kerguelen",
+    "region": "French Southern Territories",
+    "timezone": "Indian/Kerguelen",
+    "utc_offset": "UTC+5:00"
+  },
+  {
+    "id": 321,
+    "city": "Maldives",
+    "region": "Maldives",
+    "timezone": "Indian/Maldives",
+    "utc_offset": "UTC+5:00"
+  },
+  {
+    "id": 322,
+    "city": "Colombo",
+    "region": "Sri Lanka",
+    "timezone": "Asia/Colombo",
+    "utc_offset": "UTC+5:30"
+  },
+  {
+    "id": 323,
+    "city": "Kolkata",
+    "region": "India",
+    "timezone": "Asia/Kolkata",
+    "utc_offset": "UTC+5:30"
+  },
+  {
+    "id": 324,
+    "city": "Kathmandu",
+    "region": "Nepal",
+    "timezone": "Asia/Kathmandu",
+    "utc_offset": "UTC+5:45"
+  },
+  {
+    "id": 325,
+    "city": "Vostok",
+    "region": "Antarctica",
+    "timezone": "Antarctica/Vostok",
+    "utc_offset": "UTC+6:00"
+  },
+  {
+    "id": 326,
+    "city": "Almaty",
+    "region": "Kazakhstan",
+    "timezone": "Asia/Almaty",
+    "utc_offset": "UTC+6:00"
+  },
+  {
+    "id": 327,
+    "city": "Bishkek",
+    "region": "Kyrgyzstan",
+    "timezone": "Asia/Bishkek",
+    "utc_offset": "UTC+6:00"
+  },
+  {
+    "id": 328,
+    "city": "Dhaka",
+    "region": "Bangladesh",
+    "timezone": "Asia/Dhaka",
+    "utc_offset": "UTC+6:00"
+  },
+  {
+    "id": 329,
+    "city": "Omsk",
+    "region": "Russia",
+    "timezone": "Asia/Omsk",
+    "utc_offset": "UTC+6:00"
+  },
+  {
+    "id": 330,
+    "city": "Qostanay",
+    "region": "Kazakhstan",
+    "timezone": "Asia/Qostanay",
+    "utc_offset": "UTC+6:00"
+  },
+  {
+    "id": 331,
+    "city": "Thimphu",
+    "region": "Bhutan",
+    "timezone": "Asia/Thimphu",
+    "utc_offset": "UTC+6:00"
+  },
+  {
+    "id": 332,
+    "city": "Urumqi",
+    "region": "China",
+    "timezone": "Asia/Urumqi",
+    "utc_offset": "UTC+6:00"
+  },
+  {
+    "id": 333,
+    "city": "Chagos",
+    "region": "British Indian Ocean Territory",
+    "timezone": "Indian/Chagos",
+    "utc_offset": "UTC+6:00"
+  },
+  {
+    "id": 334,
+    "city": "Yangon",
+    "region": "Myanmar",
+    "timezone": "Asia/Yangon",
+    "utc_offset": "UTC+6:30"
+  },
+  {
+    "id": 335,
+    "city": "Cocos",
+    "region": "Cocos Islands",
+    "timezone": "Indian/Cocos",
+    "utc_offset": "UTC+6:30"
+  },
+  {
+    "id": 336,
+    "city": "Davis",
+    "region": "Antarctica",
+    "timezone": "Antarctica/Davis",
+    "utc_offset": "UTC+7:00"
+  },
+  {
+    "id": 337,
+    "city": "Bangkok",
+    "region": "Thailand",
+    "timezone": "Asia/Bangkok",
+    "utc_offset": "UTC+7:00"
+  },
+  {
+    "id": 338,
+    "city": "Barnaul",
+    "region": "Russia",
+    "timezone": "Asia/Barnaul",
+    "utc_offset": "UTC+7:00"
+  },
+  {
+    "id": 339,
+    "city": "Hovd",
+    "region": "Mongolia",
+    "timezone": "Asia/Hovd",
+    "utc_offset": "UTC+7:00"
+  },
+  {
+    "id": 340,
+    "city": "Ho Chi Minh",
+    "region": "Vietnam",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "utc_offset": "UTC+7:00"
+  },
+  {
+    "id": 341,
+    "city": "Jakarta",
+    "region": "Indonesia",
+    "timezone": "Asia/Jakarta",
+    "utc_offset": "UTC+7:00"
+  },
+  {
+    "id": 342,
+    "city": "Krasnoyarsk",
+    "region": "Russia",
+    "timezone": "Asia/Krasnoyarsk",
+    "utc_offset": "UTC+7:00"
+  },
+  {
+    "id": 343,
+    "city": "Novokuznetsk",
+    "region": "Russia",
+    "timezone": "Asia/Novokuznetsk",
+    "utc_offset": "UTC+7:00"
+  },
+  {
+    "id": 344,
+    "city": "Novosibirsk",
+    "region": "Russia",
+    "timezone": "Asia/Novosibirsk",
+    "utc_offset": "UTC+7:00"
+  },
+  {
+    "id": 345,
+    "city": "Phnom Penh",
+    "region": "Cambodia",
+    "timezone": "Asia/Phnom_Penh",
+    "utc_offset": "UTC+7:00"
+  },
+  {
+    "id": 346,
+    "city": "Pontianak",
+    "region": "Indonesia",
+    "timezone": "Asia/Pontianak",
+    "utc_offset": "UTC+7:00"
+  },
+  {
+    "id": 347,
+    "city": "Tomsk",
+    "region": "Russia",
+    "timezone": "Asia/Tomsk",
+    "utc_offset": "UTC+7:00"
+  },
+  {
+    "id": 348,
+    "city": "Vientiane",
+    "region": "Laos",
+    "timezone": "Asia/Vientiane",
+    "utc_offset": "UTC+7:00"
+  },
+  {
+    "id": 349,
+    "city": "Christmas",
+    "region": "Christmas Island",
+    "timezone": "Indian/Christmas",
+    "utc_offset": "UTC+7:00"
+  },
+  {
+    "id": 350,
+    "city": "Brunei",
+    "region": "Brunei",
+    "timezone": "Asia/Brunei",
+    "utc_offset": "UTC+8:00"
+  },
+  {
+    "id": 351,
+    "city": "Choibalsan",
+    "region": "Mongolia",
+    "timezone": "Asia/Choibalsan",
+    "utc_offset": "UTC+8:00"
+  },
+  {
+    "id": 352,
+    "city": "Hong Kong",
+    "region": "Hong Kong",
+    "timezone": "Asia/Hong_Kong",
+    "utc_offset": "UTC+8:00"
+  },
+  {
+    "id": 353,
+    "city": "Irkutsk",
+    "region": "Russia",
+    "timezone": "Asia/Irkutsk",
+    "utc_offset": "UTC+8:00"
+  },
+  {
+    "id": 354,
+    "city": "Kuala Lumpur",
+    "region": "Malaysia",
+    "timezone": "Asia/Kuala_Lumpur",
+    "utc_offset": "UTC+8:00"
+  },
+  {
+    "id": 355,
+    "city": "Kuching",
+    "region": "Malaysia",
+    "timezone": "Asia/Kuching",
+    "utc_offset": "UTC+8:00"
+  },
+  {
+    "id": 356,
+    "city": "Macau",
+    "region": "Macao",
+    "timezone": "Asia/Macau",
+    "utc_offset": "UTC+8:00"
+  },
+  {
+    "id": 357,
+    "city": "Makassar",
+    "region": "Indonesia",
+    "timezone": "Asia/Makassar",
+    "utc_offset": "UTC+8:00"
+  },
+  {
+    "id": 358,
+    "city": "Manila",
+    "region": "Philippines",
+    "timezone": "Asia/Manila",
+    "utc_offset": "UTC+8:00"
+  },
+  {
+    "id": 359,
+    "city": "Shanghai",
+    "region": "China",
+    "timezone": "Asia/Shanghai",
+    "utc_offset": "UTC+8:00"
+  },
+  {
+    "id": 360,
+    "city": "Singapore",
+    "region": "Singapore",
+    "timezone": "Asia/Singapore",
+    "utc_offset": "UTC+8:00"
+  },
+  {
+    "id": 361,
+    "city": "Taipei",
+    "region": "Taiwan",
+    "timezone": "Asia/Taipei",
+    "utc_offset": "UTC+8:00"
+  },
+  {
+    "id": 362,
+    "city": "Ulaanbaatar",
+    "region": "Mongolia",
+    "timezone": "Asia/Ulaanbaatar",
+    "utc_offset": "UTC+8:00"
+  },
+  {
+    "id": 363,
+    "city": "Perth",
+    "region": "Australia",
+    "timezone": "Australia/Perth",
+    "utc_offset": "UTC+8:00"
+  },
+  {
+    "id": 364,
+    "city": "Eucla",
+    "region": "Australia",
+    "timezone": "Australia/Eucla",
+    "utc_offset": "UTC+8:45"
+  },
+  {
+    "id": 365,
+    "city": "Chita",
+    "region": "Russia",
+    "timezone": "Asia/Chita",
+    "utc_offset": "UTC+9:00"
+  },
+  {
+    "id": 366,
+    "city": "Dili",
+    "region": "Timor Leste",
+    "timezone": "Asia/Dili",
+    "utc_offset": "UTC+9:00"
+  },
+  {
+    "id": 367,
+    "city": "Jayapura",
+    "region": "Indonesia",
+    "timezone": "Asia/Jayapura",
+    "utc_offset": "UTC+9:00"
+  },
+  {
+    "id": 368,
+    "city": "Khandyga",
+    "region": "Russia",
+    "timezone": "Asia/Khandyga",
+    "utc_offset": "UTC+9:00"
+  },
+  {
+    "id": 369,
+    "city": "Pyongyang",
+    "region": "North Korea",
+    "timezone": "Asia/Pyongyang",
+    "utc_offset": "UTC+9:00"
+  },
+  {
+    "id": 370,
+    "city": "Seoul",
+    "region": "South Korea",
+    "timezone": "Asia/Seoul",
+    "utc_offset": "UTC+9:00"
+  },
+  {
+    "id": 371,
+    "city": "Tokyo",
+    "region": "Japan",
+    "timezone": "Asia/Tokyo",
+    "utc_offset": "UTC+9:00"
+  },
+  {
+    "id": 372,
+    "city": "Yakutsk",
+    "region": "Russia",
+    "timezone": "Asia/Yakutsk",
+    "utc_offset": "UTC+9:00"
+  },
+  {
+    "id": 373,
+    "city": "Palau",
+    "region": "Palau",
+    "timezone": "Pacific/Palau",
+    "utc_offset": "UTC+9:00"
+  },
+  {
+    "id": 374,
+    "city": "Adelaide",
+    "region": "Australia",
+    "timezone": "Australia/Adelaide",
+    "utc_offset": "UTC+9:30"
+  },
+  {
+    "id": 375,
+    "city": "Broken Hill",
+    "region": "Australia",
+    "timezone": "Australia/Broken_Hill",
+    "utc_offset": "UTC+9:30"
+  },
+  {
+    "id": 376,
+    "city": "Darwin",
+    "region": "Australia",
+    "timezone": "Australia/Darwin",
+    "utc_offset": "UTC+9:30"
+  },
+  {
+    "id": 377,
+    "city": "DumontDUrville",
+    "region": "Antarctica",
+    "timezone": "Antarctica/DumontDUrville",
+    "utc_offset": "UTC+10:00"
+  },
+  {
+    "id": 378,
+    "city": "Macquarie",
+    "region": "Australia",
+    "timezone": "Antarctica/Macquarie",
+    "utc_offset": "UTC+10:00"
+  },
+  {
+    "id": 379,
+    "city": "Ust-Nera",
+    "region": "Russia",
+    "timezone": "Asia/Ust-Nera",
+    "utc_offset": "UTC+10:00"
+  },
+  {
+    "id": 380,
+    "city": "Vladivostok",
+    "region": "Russia",
+    "timezone": "Asia/Vladivostok",
+    "utc_offset": "UTC+10:00"
+  },
+  {
+    "id": 381,
+    "city": "Brisbane",
+    "region": "Australia",
+    "timezone": "Australia/Brisbane",
+    "utc_offset": "UTC+10:00"
+  },
+  {
+    "id": 382,
+    "city": "Hobart",
+    "region": "Australia",
+    "timezone": "Australia/Hobart",
+    "utc_offset": "UTC+10:00"
+  },
+  {
+    "id": 383,
+    "city": "Lindeman",
+    "region": "Australia",
+    "timezone": "Australia/Lindeman",
+    "utc_offset": "UTC+10:00"
+  },
+  {
+    "id": 384,
+    "city": "Melbourne",
+    "region": "Australia",
+    "timezone": "Australia/Melbourne",
+    "utc_offset": "UTC+10:00"
+  },
+  {
+    "id": 385,
+    "city": "Sydney",
+    "region": "Australia",
+    "timezone": "Australia/Sydney",
+    "utc_offset": "UTC+10:00"
+  },
+  {
+    "id": 386,
+    "city": "Chuuk",
+    "region": "Micronesia",
+    "timezone": "Pacific/Chuuk",
+    "utc_offset": "UTC+10:00"
+  },
+  {
+    "id": 387,
+    "city": "Guam",
+    "region": "Guam",
+    "timezone": "Pacific/Guam",
+    "utc_offset": "UTC+10:00"
+  },
+  {
+    "id": 388,
+    "city": "Port Moresby",
+    "region": "Papua New Guinea",
+    "timezone": "Pacific/Port_Moresby",
+    "utc_offset": "UTC+10:00"
+  },
+  {
+    "id": 389,
+    "city": "Saipan",
+    "region": "Northern Mariana Islands",
+    "timezone": "Pacific/Saipan",
+    "utc_offset": "UTC+10:00"
+  },
+  {
+    "id": 390,
+    "city": "Lord Howe",
+    "region": "Australia",
+    "timezone": "Australia/Lord_Howe",
+    "utc_offset": "UTC+10:30"
+  },
+  {
+    "id": 391,
+    "city": "Casey",
+    "region": "Antarctica",
+    "timezone": "Antarctica/Casey",
+    "utc_offset": "UTC+11:00"
+  },
+  {
+    "id": 392,
+    "city": "Magadan",
+    "region": "Russia",
+    "timezone": "Asia/Magadan",
+    "utc_offset": "UTC+11:00"
+  },
+  {
+    "id": 393,
+    "city": "Sakhalin",
+    "region": "Russia",
+    "timezone": "Asia/Sakhalin",
+    "utc_offset": "UTC+11:00"
+  },
+  {
+    "id": 394,
+    "city": "Srednekolymsk",
+    "region": "Russia",
+    "timezone": "Asia/Srednekolymsk",
+    "utc_offset": "UTC+11:00"
+  },
+  {
+    "id": 395,
+    "city": "Bougainville",
+    "region": "Papua New Guinea",
+    "timezone": "Pacific/Bougainville",
+    "utc_offset": "UTC+11:00"
+  },
+  {
+    "id": 396,
+    "city": "Efate",
+    "region": "Vanuatu",
+    "timezone": "Pacific/Efate",
+    "utc_offset": "UTC+11:00"
+  },
+  {
+    "id": 397,
+    "city": "Guadalcanal",
+    "region": "Solomon Islands",
+    "timezone": "Pacific/Guadalcanal",
+    "utc_offset": "UTC+11:00"
+  },
+  {
+    "id": 398,
+    "city": "Kosrae",
+    "region": "Micronesia",
+    "timezone": "Pacific/Kosrae",
+    "utc_offset": "UTC+11:00"
+  },
+  {
+    "id": 399,
+    "city": "Norfolk",
+    "region": "Norfolk Island",
+    "timezone": "Pacific/Norfolk",
+    "utc_offset": "UTC+11:00"
+  },
+  {
+    "id": 400,
+    "city": "Noumea",
+    "region": "New Caledonia",
+    "timezone": "Pacific/Noumea",
+    "utc_offset": "UTC+11:00"
+  },
+  {
+    "id": 401,
+    "city": "Pohnpei",
+    "region": "Micronesia",
+    "timezone": "Pacific/Pohnpei",
+    "utc_offset": "UTC+11:00"
+  },
+  {
+    "id": 402,
+    "city": "McMurdo",
+    "region": "Antarctica",
+    "timezone": "Antarctica/McMurdo",
+    "utc_offset": "UTC+12:00"
+  },
+  {
+    "id": 403,
+    "city": "Anadyr",
+    "region": "Russia",
+    "timezone": "Asia/Anadyr",
+    "utc_offset": "UTC+12:00"
+  },
+  {
+    "id": 404,
+    "city": "Kamchatka",
+    "region": "Russia",
+    "timezone": "Asia/Kamchatka",
+    "utc_offset": "UTC+12:00"
+  },
+  {
+    "id": 405,
+    "city": "Auckland",
+    "region": "New Zealand",
+    "timezone": "Pacific/Auckland",
+    "utc_offset": "UTC+12:00"
+  },
+  {
+    "id": 406,
+    "city": "Fiji",
+    "region": "Fiji",
+    "timezone": "Pacific/Fiji",
+    "utc_offset": "UTC+12:00"
+  },
+  {
+    "id": 407,
+    "city": "Funafuti",
+    "region": "Tuvalu",
+    "timezone": "Pacific/Funafuti",
+    "utc_offset": "UTC+12:00"
+  },
+  {
+    "id": 408,
+    "city": "Kwajalein",
+    "region": "Marshall Islands",
+    "timezone": "Pacific/Kwajalein",
+    "utc_offset": "UTC+12:00"
+  },
+  {
+    "id": 409,
+    "city": "Majuro",
+    "region": "Marshall Islands",
+    "timezone": "Pacific/Majuro",
+    "utc_offset": "UTC+12:00"
+  },
+  {
+    "id": 410,
+    "city": "Nauru",
+    "region": "Nauru",
+    "timezone": "Pacific/Nauru",
+    "utc_offset": "UTC+12:00"
+  },
+  {
+    "id": 411,
+    "city": "Tarawa",
+    "region": "Kiribati",
+    "timezone": "Pacific/Tarawa",
+    "utc_offset": "UTC+12:00"
+  },
+  {
+    "id": 412,
+    "city": "Wake",
+    "region": "United States Minor Outlying Islands",
+    "timezone": "Pacific/Wake",
+    "utc_offset": "UTC+12:00"
+  },
+  {
+    "id": 413,
+    "city": "Wallis",
+    "region": "Wallis and Futuna",
+    "timezone": "Pacific/Wallis",
+    "utc_offset": "UTC+12:00"
+  },
+  {
+    "id": 414,
+    "city": "Chatham",
+    "region": "New Zealand",
+    "timezone": "Pacific/Chatham",
+    "utc_offset": "UTC+12:45"
+  },
+  {
+    "id": 415,
+    "city": "Apia",
+    "region": "Samoa",
+    "timezone": "Pacific/Apia",
+    "utc_offset": "UTC+13:00"
+  },
+  {
+    "id": 416,
+    "city": "Fakaofo",
+    "region": "Tokelau",
+    "timezone": "Pacific/Fakaofo",
+    "utc_offset": "UTC+13:00"
+  },
+  {
+    "id": 417,
+    "city": "Kanton",
+    "region": "Kiribati",
+    "timezone": "Pacific/Kanton",
+    "utc_offset": "UTC+13:00"
+  },
+  {
+    "id": 418,
+    "city": "Tongatapu",
+    "region": "Tonga",
+    "timezone": "Pacific/Tongatapu",
+    "utc_offset": "UTC+13:00"
+  },
+  {
+    "id": 419,
+    "city": "Kiritimati",
+    "region": "Kiribati",
+    "timezone": "Pacific/Kiritimati",
+    "utc_offset": "UTC+14:00"
+  }
+]

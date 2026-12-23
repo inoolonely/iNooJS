@@ -1,0 +1,68 @@
+{
+  "name": "inoojs-fingerprint",
+  "version": "2.0.0",
+  "description": "Browser fingerprint profile generator and runtime injector compatible with Playwright, Patchright, and Puppeteer.",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    },
+    "./core": "./core/profile.js",
+    "./headers": "./core/headers.js",
+    "./injector": "./core/injector.js",
+    "./playwright": "./adapters/playwright.js",
+    "./patchright": "./adapters/patchright.js",
+    "./puppeteer": "./adapters/puppeteer.js",
+    "./logo": "./icon/logo.png"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "core/",
+    "adapters/",
+    "examples/",
+    "window.js",
+    "devices.json",
+    "gpus.json",
+    "webglInfos.json",
+    "languages.json",
+    "regions.json",
+    "defaultConfig.json",
+    "icon/logo.png",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node test/sdk.test.mjs"
+  },
+  "keywords": [
+    "fingerprint",
+    "playwright",
+    "patchright",
+    "puppeteer",
+    "browser-automation",
+    "inoojs"
+  ],
+  "peerDependencies": {
+    "patchright": "*",
+    "playwright": "*",
+    "puppeteer": "*"
+  },
+  "peerDependenciesMeta": {
+    "playwright": {
+      "optional": true
+    },
+    "patchright": {
+      "optional": true
+    },
+    "puppeteer": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}

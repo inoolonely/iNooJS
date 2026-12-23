@@ -1,0 +1,15 @@
+{
+  "safeMode": true,
+  "webglSafeMode": false,
+  "functionTrace": false,
+  "disableWorker": false,
+  "antiDebugger": false,
+  "randomSeed": 0,
+  "option": "sjsc",
+  "selectedPlatform": "windows",
+  "deviceType": "",
+  "os": "",
+  "fixedUA": "",
+  "fixedLanguage": "",
+  "fixedTimezone": ""
+}
