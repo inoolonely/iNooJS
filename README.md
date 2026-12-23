@@ -239,4 +239,4 @@ const profile = generateProfile({
 
 ## License
 
-Phát hành theo giấy phép **[MIT](./package.json)** — tự do sử dụng, chỉnh sửa và phân phối lại.
+Phát hành theo giấy phép **[MIT](./LICENSE)** — tự do sử dụng, chỉnh sửa và phân phối lại.
