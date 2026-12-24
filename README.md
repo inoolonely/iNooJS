@@ -15,7 +15,7 @@
   <img src="https://img.shields.io/badge/dependencies-0-blue?style=flat-square" alt="Zero Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="MIT License" />
   <img src="https://img.shields.io/badge/CreepJS%20main-4%2F4%20clean-brightgreen?style=flat-square" alt="CreepJS main 4/4 clean" />
-  <img src="https://img.shields.io/badge/CSP%20%26%20Trusted%20Types-6%2F6%20passed-brightgreen?style=flat-square" alt="CSP and Trusted Types 6/6 passed" />
+  <img src="https://img.shields.io/badge/Turnstile%20demo-token%206%2F6-brightgreen?style=flat-square" alt="Turnstile demo token 6/6" />
   <img src="https://img.shields.io/badge/SDK%20tests-all%20passed-brightgreen?style=flat-square" alt="SDK tests all passed" />
 </p>
 
@@ -81,7 +81,7 @@ cd iNooJS
 npm test
 ```
 
-Cài thêm framework tự động hóa bạn sử dụng trong project:
+Cài thêm framework sử dụng:
 
 ```bash
 npm install playwright   # hoặc patchright / puppeteer
@@ -91,7 +91,7 @@ npm install playwright   # hoặc patchright / puppeteer
 
 ## Thống kê kiểm thử
 
-> Số liệu được đo thực tế trên Chromium 161 (Patchright), các binary Chrome/Edge thật và demo CSP + Trusted Types. Không patch giá trị native của trình duyệt để làm đẹp kết quả.
+> Số liệu đo thực tế trên Chromium 161 (Patchright), Chrome 159, Edge 151 và Turnstile demo. Không patch giá trị native của trình duyệt.
 
 ### Kết quả kiểm thử
 
@@ -99,16 +99,17 @@ npm install playwright   # hoặc patchright / puppeteer
 |---|---|---|
 | SDK tests (`npm test`) | Profile, headers, injector, adapters | Toàn bộ pass (`ALL SDK TESTS PASSED!`) |
 | CreepJS main | 4/4 combo `windows` / `android` × `chrome` / `edge` | `lies=0`, `rejected=0`, `bold=0`, worker `lied=0` |
-| CreepJS subpages | 13 trang × 4 combo = 52 lượt chạy | 0 lỗi runtime; 44/52 lượt sạch hoàn toàn; 8 lượt còn cảnh báo native/stale ở `math` và `proxy` |
+| CreepJS subpages | 13 trang × 4 combo = 52 lượt chạy | 0 lỗi runtime; 44/52 sạch hoàn toàn; 8 lượt cảnh báo native/stale ở `math` và `proxy` |
 | Worker subpage | 4/4 combo | `redCount=0` |
 | Binary thật | PW Chromium 151/156, Chrome 159, Edge 151 | 4/4 combo `lies=0`, `rejected=0`, `bold=[]` |
 | Proxy hash | Plain Chromium vs iNooJS | Trùng khớp: `799c0834` / jumbo `0453ee95` |
 | Audio sample sum | Cả 4 combo | `124.04347518575378`, `lied=false`, `noise=0` |
-| CSP + Trusted Types worker | 4 bundled combo + Chrome 159 + Edge 151 | 6/6 pass, token dài 816–837 ký tự, 0 page error |
+| Turnstile demo (`turnstile-demo.pages.dev`) | 4 bundled combo + Chrome 159 + Edge 151 | 6/6 lấy được token 816–837 ký tự, 0 page error |
 
-**Ghi chú các cảnh báo còn lại trên CreepJS subpages:**
+**Ghi chú:**
 - `math`: `Math.atan(Math.PI) = 1.2626272556789118` và `1 calculation discarded` là kết quả native của V8/Chromium hiện tại; iNooJS không sửa `Math`.
 - `proxy`: hash `0453ee95` giống hệt plain Chromium; bảng tham chiếu của CreepJS dùng dữ liệu cũ nên đánh dấu đỏ.
+- **Turnstile:** SDK không chứa logic riêng cho bất kỳ captcha nào; trang demo chỉ dùng để kiểm tra worker dưới CSP nghiêm ngặt (`worker-src blob:`, `script-src 'nonce-...'`), Trusted Types và ẩn dấu vết trong `Error.stack` / `Function.prototype.toString`.
 
 ### Quy mô SDK
 
@@ -194,7 +195,7 @@ const profile = generateProfile({
   browser: "chrome",
   enables: {
     webrtc: false,
-    audio: false, // Tắt riêng WebRTC & Audio; 21 module còn lại vẫn bật
+    audio: false, // Tắt riêng WebRTC & Audio
   },
 });
 ```
@@ -275,4 +276,4 @@ const profile = generateProfile({
 
 ## License
 
-Phát hành theo giấy phép **[MIT](./LICENSE)** — tự do sử dụng, chỉnh sửa và phân phối lại.
+Phát hành theo giấy phép **[MIT](./LICENSE)**.
