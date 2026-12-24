@@ -104,7 +104,7 @@ npm install playwright   # hoặc patchright / puppeteer
 | Binary thật | PW Chromium 151/156, Chrome 159, Edge 151 | 4/4 combo `lies=0`, `rejected=0`, `bold=[]` |
 | Proxy hash | Plain Chromium vs iNooJS | Trùng khớp: `799c0834` / jumbo `0453ee95` |
 | Audio sample sum | Cả 4 combo | `124.04347518575378`, `lied=false`, `noise=0` |
-| Turnstile demo (`turnstile-demo.pages.dev`) | 4 bundled combo + Chrome 159 + Edge 151 | 6/6 lấy được token 816–837 ký tự, 0 page error |
+| Turnstile demo | 4 bundled combo + Chrome 159 + Edge 151 | 6/6 lấy được token 816–837 ký tự, 0 page error |
 
 **Ghi chú:**
 - `math`: `Math.atan(Math.PI) = 1.2626272556789118` và `1 calculation discarded` là kết quả native của V8/Chromium hiện tại; iNooJS không sửa `Math`.
