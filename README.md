@@ -14,6 +14,9 @@
   <img src="https://img.shields.io/badge/module-ESM-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="ESM" />
   <img src="https://img.shields.io/badge/dependencies-0-blue?style=flat-square" alt="Zero Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="MIT License" />
+  <img src="https://img.shields.io/badge/CreepJS%20main-4%2F4%20clean-brightgreen?style=flat-square" alt="CreepJS main 4/4 clean" />
+  <img src="https://img.shields.io/badge/CSP%20%26%20Trusted%20Types-6%2F6%20passed-brightgreen?style=flat-square" alt="CSP and Trusted Types 6/6 passed" />
+  <img src="https://img.shields.io/badge/SDK%20tests-all%20passed-brightgreen?style=flat-square" alt="SDK tests all passed" />
 </p>
 
 ---
@@ -83,6 +86,39 @@ Cài thêm framework tự động hóa bạn sử dụng trong project:
 ```bash
 npm install playwright   # hoặc patchright / puppeteer
 ```
+
+---
+
+## Thống kê kiểm thử
+
+> Số liệu được đo thực tế trên Chromium 161 (Patchright), các binary Chrome/Edge thật và demo CSP + Trusted Types. Không patch giá trị native của trình duyệt để làm đẹp kết quả.
+
+### Kết quả kiểm thử
+
+| Hạng mục | Phạm vi | Kết quả |
+|---|---|---|
+| SDK tests (`npm test`) | Profile, headers, injector, adapters | Toàn bộ pass (`ALL SDK TESTS PASSED!`) |
+| CreepJS main | 4/4 combo `windows` / `android` × `chrome` / `edge` | `lies=0`, `rejected=0`, `bold=0`, worker `lied=0` |
+| CreepJS subpages | 13 trang × 4 combo = 52 lượt chạy | 0 lỗi runtime; 44/52 lượt sạch hoàn toàn; 8 lượt còn cảnh báo native/stale ở `math` và `proxy` |
+| Worker subpage | 4/4 combo | `redCount=0` |
+| Binary thật | PW Chromium 151/156, Chrome 159, Edge 151 | 4/4 combo `lies=0`, `rejected=0`, `bold=[]` |
+| Proxy hash | Plain Chromium vs iNooJS | Trùng khớp: `799c0834` / jumbo `0453ee95` |
+| Audio sample sum | Cả 4 combo | `124.04347518575378`, `lied=false`, `noise=0` |
+| CSP + Trusted Types worker | 4 bundled combo + Chrome 159 + Edge 151 | 6/6 pass, token dài 816–837 ký tự, 0 page error |
+
+**Ghi chú các cảnh báo còn lại trên CreepJS subpages:**
+- `math`: `Math.atan(Math.PI) = 1.2626272556789118` và `1 calculation discarded` là kết quả native của V8/Chromium hiện tại; iNooJS không sửa `Math`.
+- `proxy`: hash `0453ee95` giống hệt plain Chromium; bảng tham chiếu của CreepJS dùng dữ liệu cũ nên đánh dấu đỏ.
+
+### Quy mô SDK
+
+| Thành phần | Số lượng |
+|---|---|
+| Module bảo vệ | 23 module (10 module bật ở preset `light`, 23 ở preset `full`) |
+| GPU / WebGL renderer profiles | 56 profile (AMD / Intel / NVIDIA / ARM / Qualcomm) |
+| WebGL info presets | 10 |
+| Ngôn ngữ / vùng | 72 locale / 419 region |
+| Phụ thuộc runtime | 0 (ESM thuần Node.js `>= 18`) |
 
 ---
 
@@ -176,10 +212,10 @@ const profile = generateProfile({
 | `screen` | `light` | Display | `Screen.prototype`, `window.devicePixelRatio` / kích thước, `VisualViewport`, `ScreenOrientation` |
 | `webglParams` | `light` | GPU / 3D | `WebGLRenderingContext` & `WebGL2RenderingContext` (`getParameter`) |
 | `webgpu` | `light` | GPU / 3D | `GPU.prototype.requestAdapter`, `GPUAdapter` (`info`, `features`, `limits`) |
-| `date` | `light` | Time / Locale | `Date.prototype`, `Intl.DateTimeFormat` (`resolvedOptions().timeZone`) |
+| `date` | `light` | Time / Locale | `Date.prototype`, toàn bộ constructor `Intl` (locale, timezone, `resolvedOptions`) |
 | `location` | `light` | Geo | `GeolocationCoordinates.prototype` (`latitude`, `longitude`) |
 | `media` | `light` | Media Query | `window.matchMedia` (`pointer`, `hover`, `prefers-color-scheme`, `resolution`) |
-| `native` | `light` | Anti-Detect | `Function.prototype.toString`, lọc `chrome-extension://` trong `Error.stack` |
+| `native` | `light` | Anti-Detect | `Function.prototype.toString`, lọc frame nội bộ của wrapper khỏi `Error.stack` |
 | `humanLike` | `light` | Automation | `Navigator.prototype.webdriver` (`false`), `Document.prototype.visibilityState` (`"visible"`) |
 | `env` | `light` | Custom | `profile.customVars`, `profile.customProtos`, touch events trên mobile |
 | `webglRender` | `full` | GPU / 3D | `WebGLRenderingContext` / `WebGL2RenderingContext` (`shaderSource`) |

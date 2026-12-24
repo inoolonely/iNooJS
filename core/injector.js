@@ -60,7 +60,11 @@ export function buildInitScript(profile, options = {}) {
   var scopeCheaterKey = makeKeyId("SCOPE_CHEATER");
   self[Symbol.for(scopeBrowserKey)] = ${serializedProfile};
 
+  var __iNooJS_windowJsBundle = function() {
 ${windowJs}
+  };
+  var __iNooJS_windowJsSource = "(" + __iNooJS_windowJsBundle.toString() + ")();";
+  __iNooJS_windowJsBundle();
 
   var cheat = self[Symbol.for(scopeCheaterKey)];
   if (cheat && typeof cheat.run === "function") {

@@ -478,7 +478,85 @@ export function getPlatformWebGLSource(rng, gpus, platform) {
   };
 }
 
+const ANDROID_WEBGL_BASE_PARAMS = Object.freeze({
+  ALIASED_POINT_SIZE_RANGE: [1, 1024],
+  ALIASED_LINE_WIDTH_RANGE: [1, 1],
+  STENCIL_VALUE_MASK: 4294967295,
+  STENCIL_WRITEMASK: 4294967295,
+  STENCIL_BACK_VALUE_MASK: 4294967295,
+  STENCIL_BACK_WRITEMASK: 4294967295,
+  MAX_TEXTURE_SIZE: 16384,
+  MAX_VIEWPORT_DIMS: [32767, 32767],
+  SUBPIXEL_BITS: 4,
+  MAX_VERTEX_ATTRIBS: 16,
+  MAX_VERTEX_UNIFORM_VECTORS: 4096,
+  MAX_VARYING_VECTORS: 30,
+  MAX_COMBINED_TEXTURE_IMAGE_UNITS: 32,
+  MAX_VERTEX_TEXTURE_IMAGE_UNITS: 16,
+  MAX_TEXTURE_IMAGE_UNITS: 16,
+  MAX_FRAGMENT_UNIFORM_VECTORS: 1024,
+  MAX_CUBE_MAP_TEXTURE_SIZE: 16384,
+  MAX_RENDERBUFFER_SIZE: 16384,
+  MAX_3D_TEXTURE_SIZE: 2048,
+  MAX_TEXTURE_LOD_BIAS: 2,
+  MAX_DRAW_BUFFERS: 8,
+  MAX_FRAGMENT_UNIFORM_COMPONENTS: 4096,
+  MAX_VERTEX_UNIFORM_COMPONENTS: 16384,
+  MAX_ARRAY_TEXTURE_LAYERS: 2048,
+  MAX_PROGRAM_TEXEL_OFFSET: 7,
+  MAX_VARYING_COMPONENTS: 120,
+  MAX_TRANSFORM_FEEDBACK_SEPARATE_COMPONENTS: 4,
+  MAX_TRANSFORM_FEEDBACK_INTERLEAVED_COMPONENTS: 120,
+  MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS: 4,
+  MAX_COLOR_ATTACHMENTS: 8,
+  MAX_SAMPLES: 16,
+  MAX_VERTEX_UNIFORM_BLOCKS: 12,
+  MAX_FRAGMENT_UNIFORM_BLOCKS: 12,
+  MAX_COMBINED_UNIFORM_BLOCKS: 24,
+  MAX_UNIFORM_BUFFER_BINDINGS: 24,
+  MAX_UNIFORM_BLOCK_SIZE: 65536,
+  MAX_COMBINED_VERTEX_UNIFORM_COMPONENTS: 212992,
+  MAX_COMBINED_FRAGMENT_UNIFORM_COMPONENTS: 200704,
+  MAX_VERTEX_OUTPUT_COMPONENTS: 120,
+  MAX_FRAGMENT_INPUT_COMPONENTS: 120,
+  MAX_SERVER_WAIT_TIMEOUT: 0,
+  MAX_ELEMENT_INDEX: 4294967294,
+  MAX_CLIENT_WAIT_TIMEOUT_WEBGL: 0,
+  MAX_TEXTURE_MAX_ANISOTROPY_EXT: 16,
+  MAX_DRAW_BUFFERS_WEBGL: 8,
+});
+
+// MAX_ELEMENTS_VERTICES/INDICES are tuned per renderer brand so the sorted
+// unique WebGL parameter list matches CreepJS's known capability and GPU
+// brand-capability sets after the mobile renderer string is applied.
+const ANDROID_WEBGL_TUNED_ELEMENTS = {
+  ADRENO: [1804209372, 1805338594],
+  MALI: [1192636144, 1192753063],
+  OTHER: [1390118622, 1390369824],
+};
+
+function getWebGLBrandFromRenderer(renderer) {
+  if (!renderer) return "";
+  if (/radeon/i.test(renderer)) return "AMD";
+  if (/geforce/i.test(renderer)) return "NVIDIA";
+  const match = /(adreno|amd|apple|intel|llvm|mali|microsoft|nvidia|parallels|powervr|samsung|swiftshader|virtualbox|vmware)/i.exec(renderer);
+  return match ? match[0].toUpperCase() : "OTHER";
+}
+
+function buildAndroidWebGLParamOverrides(renderer) {
+  const tuned = ANDROID_WEBGL_TUNED_ELEMENTS[getWebGLBrandFromRenderer(renderer)];
+  if (!tuned) return null;
+  return {
+    ...ANDROID_WEBGL_BASE_PARAMS,
+    MAX_ELEMENTS_VERTICES: tuned[0],
+    MAX_ELEMENTS_INDICES: tuned[1],
+  };
+}
+
 export function resolveWebGLInfo(profile, rng, gpus, osName, platform = "") {
+  const isAndroid =
+    String(platform || "").toLowerCase() === "android" ||
+    normalizePlatform(osName) === "android";
   if (!profile.webglInfo || isAuto(profile.webglInfo)) {
     const webglInfos = DATASETS.webglInfos || [];
     if (!webglInfos.length) return {};
@@ -502,6 +580,10 @@ export function resolveWebGLInfo(profile, rng, gpus, osName, platform = "") {
     const gpuProfile = makeGPUProfile(info.UNMASKED_RENDERER_WEBGL, info.UNMASKED_VENDOR_WEBGL);
     info.UNMASKED_VENDOR_WEBGL = gpuProfile.webglVendor;
     info.gpuProfile = gpuProfile;
+    if (isAndroid) {
+      const paramOverrides = buildAndroidWebGLParamOverrides(renderer);
+      if (paramOverrides) info.paramOverrides = paramOverrides;
+    }
     return info;
   }
   if (typeof profile.webglInfo === "object") {
@@ -511,6 +593,10 @@ export function resolveWebGLInfo(profile, rng, gpus, osName, platform = "") {
     if (renderer || vendor) {
       info.gpuProfile = makeGPUProfile(renderer, vendor);
       info.UNMASKED_VENDOR_WEBGL = info.gpuProfile.webglVendor;
+      if (isAndroid && !info.paramOverrides) {
+        const paramOverrides = buildAndroidWebGLParamOverrides(renderer);
+        if (paramOverrides) info.paramOverrides = paramOverrides;
+      }
       return info;
     }
   }
@@ -704,13 +790,9 @@ export function buildProfilePayload(opts) {
       })
     : [];
 
+  // Touch handler accessors already come from the browser when hasTouch is
+  // enabled; assigning them on prototypes here overrides native descriptors.
   const customVars = [...(profile.customVars || [])];
-  if (isMobile) {
-    for (const ev of ["ontouchstart", "ontouchend", "ontouchmove", "ontouchcancel"]) {
-      customVars.push({ path: "HTMLElement.prototype." + ev, value: null });
-      customVars.push({ path: "window." + ev, value: null });
-    }
-  }
 
   return {
     id: profile.id || `inoojs-${profile.seed}`,

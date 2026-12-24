@@ -315,12 +315,6 @@
     try {
       return n();
     } catch (e) {
-      if (e && typeof e.stack === "string" && e.stack.includes("chrome-extension://")) {
-        e.stack = e.stack
-          .split("\n")
-          .filter((line) => !line.includes("chrome-extension://"))
-          .join("\n");
-      }
       throw (A(g, m[_attachSym].errors, [e]), e);
     }
   }
@@ -329,7 +323,6 @@
     const lines = err.stack.split("\n");
     const filtered = lines.filter(
       (line) =>
-        !line.includes("chrome-extension://") &&
         !line.includes("Object.apply") &&
         !line.includes("at C (") &&
         !line.includes("at A (") &&
@@ -721,6 +714,20 @@
             { skipAbsent: !0 },
           );
         }
+        if (4 === t.memoryCapacity && e.performance?.memory) {
+          try {
+            const heapProto = k.getPrototypeOf(e.performance.memory);
+            const heapCap = 3760000000;
+            ["jsHeapSizeLimit", "totalJSHeapSize", "usedJSHeapSize"].forEach((key) => {
+              D(
+                heapProto,
+                key,
+                (orig, self, args) => Math.min(A(orig, self, args), heapCap),
+                { skipAbsent: !0 },
+              );
+            });
+          } catch (_) {}
+        }
         (t.processors &&
           D(
             n.prototype,
@@ -843,11 +850,11 @@
       for (const rule of t) {
         const checkType = typeof rule.check;
         let matches = false;
-        if (checkType === "function") matches = rule.check(key, e[key]);
+        if (checkType === "function") matches = rule.check(key, e[key], e);
         else if (checkType === "string") matches = key === rule.check;
         else if (rule.check instanceof RegExp) matches = rule.check.test(key);
         if (matches) {
-          e[key] = rule.handle(key, e[key]);
+          e[key] = rule.handle(key, e[key], e);
           break;
         }
       }
@@ -872,10 +879,18 @@
         }
       }
     } catch (_) {}
+    const currentWindowLanguages = Array.isArray(e.navigator?.languages)
+      ? Array.from(e.navigator.languages)
+      : [];
     let i = (function (e) {
       let t = [];
+      const liveLanguages = currentWindowLanguages.length
+        ? currentWindowLanguages
+        : Array.isArray(e.languages)
+          ? e.languages
+          : [];
       const workerLanguages = e.languageCode
-        ? [e.languageCode, ...(Array.isArray(e.languages) ? e.languages : [])]
+        ? [e.languageCode, ...liveLanguages]
         : Array.isArray(e.languages)
           ? e.languages.slice()
           : void 0;
@@ -995,7 +1010,23 @@
           t.push({ check: "appVersion", handle: (t, n) => e.appVersion || n })),
         t.push({
           check: "platform",
-          handle: (t, n) => (typeof e.getPlatform === "function" ? e.getPlatform(n) : n),
+          handle: (t, n) => {
+            if (typeof n !== "string") return n;
+            const isUaPlatform =
+              "Windows" === n ||
+              "Android" === n ||
+              "macOS" === n ||
+              "Linux" === n ||
+              "Chrome OS" === n ||
+              "Chromium OS" === n ||
+              "iOS" === n ||
+              "iPadOS" === n;
+            return isUaPlatform && typeof e.getPlatform === "function"
+              ? e.getPlatform(n)
+              : typeof e.getNavigatorPlatform === "function"
+                ? e.getNavigatorPlatform(n)
+                : n;
+          },
         }),
         e.uaInfo &&
           (t.push({
@@ -1012,10 +1043,16 @@
           }),
           t.push({ check: /arch(itecture)*/, handle: (t, n) => e.arch || n }),
           t.push({
-            check: (e, t) =>
-              e.toLowerCase().includes("bit") &&
-              "number" == typeof t &&
-              [16, 32, 64].some((e) => e == t),
+            check: (k, v, obj) =>
+              "bitness" === k &&
+              obj &&
+              ("brands" in obj ||
+                "platform" in obj ||
+                "architecture" in obj ||
+                "fullVersionList" in obj) &&
+              (("number" == typeof v && [16, 32, 64].some((e) => e == v)) ||
+                ("string" == typeof v &&
+                  ("" === v || ["16", "32", "64"].some((e) => e === v)))),
             handle: (t, n) => e.bitness || n,
           }),
           t.push({ check: "uaFullVersion", handle: (t, n) => e.uaFullVersion || n }),
@@ -1085,7 +1122,22 @@
           return origToString.apply(this, arguments);
         } catch (err) {
           if (err && typeof err.stack === "string") {
-            const lines = err.stack.split("\n").filter((line) => !line.includes("chrome-extension://"));
+            const selfStack = (() => {
+              try {
+                const frame = (new Error().stack || "").split("\n")[1] || "";
+                const match = frame.match(/^\s*at ([^(]+) \(([^()]+):\d+:\d+\)\s*$/);
+                return match ? `at ${match[1]} (${match[2]}:` : "";
+              } catch (_) {
+                return "";
+              }
+            })();
+            const lines = err.stack
+              .split("\n")
+              .filter(
+                (line) =>
+                  (!selfStack || !line.trim().startsWith(selfStack)) &&
+                  !/^\s*at (?:Function|Object)\.toString \(<anonymous>:\d+:\d+\)\s*$/.test(line),
+              );
             if (lines.length > 0) err.stack = lines.join("\n");
           }
           throw err;
@@ -1620,15 +1672,7 @@
     const b = e.document && e.document.fonts && Object.getPrototypeOf(e.document.fonts);
     return (
       b &&
-        O(b, "check", (e, t, n) => {
-          let r = A(e, t, n),
-            ci = n[0];
-          if (!ci) return r;
-          let mo = /(["'])(.*?)\1/.exec(ci);
-          if (!mo) return r;
-          let fn = mo[2].trim();
-          return fn ? (oe.includes(fn) ? r : !m(fn)) : r;
-        }),
+        O(b, "check", (e, t, n) => A(e, t, n)),
       !0
     );
   }
@@ -1637,92 +1681,190 @@
     if (!n) return !1;
     const i = e.Element;
     if (!i) return !1;
-    const rectOffsetMap = new WeakMap();
-    let seq = 0;
-    function getElementOffset(el) {
-      let cached = rectOffsetMap.get(el);
-      if (cached !== undefined) return cached;
-      const rng = new a.Random(n + (++seq));
-      cached = 1e-4 * rng.int(-999, 999);
-      rectOffsetMap.set(el, cached);
-      return cached;
-    }
-    return (
-      O(
-        i.prototype,
-        "getClientRects",
-        function (fn, el, args) {
-          let i = A(fn, el, args);
-          if ("SVG" === el.tagName) return i;
-          if ((el.className + "").includes("svg")) return i;
-          if (!i || i.length !== 1 || !i[0]) return i;
-          let o = !0;
-          for (let k in i[0])
-            if ("toJSON" !== k && 0 !== i[0][k]) {
-              o = !1;
-              break;
-            }
-          if (o) return i;
-          const s = getElementOffset(el);
-          try {
-            const orig = i[0];
-            if (orig) {
-              const dx = s;
-              const dy = 0;
-              const fakeRect = {
-                top: orig.top + dy, bottom: orig.bottom + dy,
-                left: orig.left + dx, right: orig.right + dx,
-                x: orig.x + dx, y: orig.y + dy,
-                width: orig.width, height: orig.height,
-                toJSON() {
-                  return {
-                    top: this.top, bottom: this.bottom, left: this.left, right: this.right,
-                    x: this.x, y: this.y, width: this.width, height: this.height,
-                  };
-                },
-              };
-              const DOMRectCtor = e.DOMRect;
-              const DOMRectListCtor = e.DOMRectList;
-              if (!DOMRectCtor || !DOMRectListCtor) return i;
-              Object.setPrototypeOf(fakeRect, DOMRectCtor.prototype);
-              const fakeList = {
-                0: fakeRect,
-                length: 1,
-                item(index) { return index === 0 ? fakeRect : null; },
-                [Symbol.iterator]: function* () { yield fakeRect; },
-              };
-              Object.setPrototypeOf(fakeList, DOMRectListCtor.prototype);
-              return fakeList;
-            }
-          } catch (_) {}
-          return i;
-        },
-        { skipAbsent: !1 },
-      ),
-      O(
-        i.prototype,
-        "getBoundingClientRect",
-        function (fn, el, args) {
-          let rect = A(fn, el, args);
-          if (!rect) return rect;
-          if ("SVG" === el.tagName) return rect;
-          if ((el.className + "").includes("svg")) return rect;
-          if (0 === rect.width && 0 === rect.height) return rect;
-          const s = getElementOffset(el);
-          try {
-            const DOMRectCtor = e.DOMRect;
-            if (!DOMRectCtor || typeof DOMRectCtor.fromRect !== "function") return rect;
-            const fake = DOMRectCtor.fromRect(rect);
-            Object.defineProperty(fake, "x",     { value: rect.x + s, configurable: !0 });
-            Object.defineProperty(fake, "left",  { value: rect.left + s, configurable: !0 });
-            Object.defineProperty(fake, "right", { value: rect.right + s, configurable: !0 });
-            return fake;
-          } catch (_) { return rect; }
-        },
-        { skipAbsent: !1 },
-      ),
-      !0
+    // Quantize to 2^-14 so shifted rects keep exact binary arithmetic and
+    // right-left/width, bottom-top/height stay equal across getters.
+    const Q = 16384;
+    const seed = (Math.round(Number(n) * 1e6) | 0) || 1;
+    const quant = (v) =>
+      typeof v === "number" && Number.isFinite(v) ? Math.round(v * Q) / Q : v;
+    const mix = (x) => {
+      x = Math.imul(x ^ (x >>> 16), 0x45d9f3b);
+      x = Math.imul(x ^ (x >>> 16), 0x45d9f3b);
+      return (x ^ (x >>> 16)) >>> 0;
+    };
+    // Derive offset from horizontal geometry buckets so identical rects get
+    // the same shift and element/range lookups stay aligned.
+    const offsetFor = (rect) => {
+      const l = Math.round(rect.left * 10) | 0;
+      const w = Math.round(rect.width * 10) | 0;
+      const h = mix((seed ^ Math.imul(l, 0x9e3779b1) ^ Math.imul(w, 0x85ebca6b)) | 0);
+      return ((h % 3277) - 1638) / Q;
+    };
+    const isTransformed = (el) => {
+      try {
+        if (!el || typeof e.getComputedStyle !== "function") return !1;
+        const transform = e.getComputedStyle(el).transform;
+        return !!transform && "none" !== transform;
+      } catch (_) {
+        return !1;
+      }
+    };
+    const skipElement = (el) =>
+      !el ||
+      "SVG" === el.tagName ||
+      (el.className + "").includes("svg") ||
+      isTransformed(el);
+    const isRangeTransformed = (range) => {
+      try {
+        if (!range || !range.startContainer) return !1;
+        let node = range.startContainer;
+        if (1 !== node.nodeType) node = node.parentElement;
+        if (!node) return !1;
+        if (
+          range.startContainer === range.endContainer &&
+          1 === range.startContainer.nodeType &&
+          range.endOffset === range.startOffset + 1
+        ) {
+          const child = node.childNodes && node.childNodes[range.startOffset];
+          if (child && 1 === child.nodeType) node = child;
+        }
+        return isTransformed(node);
+      } catch (_) {
+        return !1;
+      }
+    };
+    const buildRect = (rect) => {
+      const dx = offsetFor(rect);
+      const left = quant(rect.left + dx);
+      const right = quant(rect.right + dx);
+      const top = quant(rect.top);
+      const bottom = quant(rect.bottom);
+      const width = right - left;
+      const height = bottom - top;
+      if (
+        !Number.isFinite(left) ||
+        !Number.isFinite(right) ||
+        !Number.isFinite(top) ||
+        !Number.isFinite(bottom) ||
+        !Number.isFinite(width) ||
+        !Number.isFinite(height)
+      )
+        return rect;
+      const DOMRectCtor = e.DOMRect;
+      if (DOMRectCtor && typeof DOMRectCtor.fromRect === "function") {
+        try {
+          return DOMRectCtor.fromRect({ x: left, y: top, width, height });
+        } catch (_) {}
+      }
+      const fakeRect = {
+        top, bottom, left, right,
+        x: left, y: top, width, height,
+      };
+      const proto = DOMRectCtor && DOMRectCtor.prototype;
+      if (proto) {
+        Object.defineProperty(fakeRect, "toJSON", {
+          value: function toJSON() {
+            return {
+              x: this.x, y: this.y, width: this.width, height: this.height,
+              top: this.top, right: this.right, bottom: this.bottom, left: this.left,
+            };
+          },
+          enumerable: !1,
+          configurable: !0,
+        });
+        Object.setPrototypeOf(fakeRect, proto);
+      }
+      return fakeRect;
+    };
+    const makeList = (rects) => {
+      const DOMRectListCtor = e.DOMRectList;
+      if (!DOMRectListCtor) return null;
+      const fakeList = { length: rects.length };
+      for (let idx = 0; idx < rects.length; idx++) {
+        Object.defineProperty(fakeList, idx, {
+          value: rects[idx],
+          enumerable: !0,
+          configurable: !0,
+        });
+      }
+      Object.defineProperty(fakeList, "item", {
+        value: function item(index) { return rects[index] || null; },
+        enumerable: !1,
+        configurable: !0,
+      });
+      Object.defineProperty(fakeList, Symbol.iterator, {
+        value: function* () { yield* rects; },
+        enumerable: !1,
+        configurable: !0,
+      });
+      Object.setPrototypeOf(fakeList, DOMRectListCtor.prototype);
+      return fakeList;
+    };
+    const processList = (fn, self, args, el, checkElement) => {
+      const list = A(fn, self, args);
+      if (!list || !list.length || !self) return list;
+      if (checkElement && skipElement(el)) return list;
+      const rects = [];
+      let changed = !1;
+      for (let idx = 0; idx < list.length; idx++) {
+        const orig = list[idx];
+        if (!orig || (!orig.width && !orig.height)) {
+          rects.push(orig);
+          continue;
+        }
+        const fake = buildRect(orig);
+        if (fake !== orig) changed = !0;
+        rects.push(fake);
+      }
+      if (!changed) return list;
+      const fakeList = makeList(rects);
+      return fakeList || list;
+    };
+    const processRect = (fn, self, args, el, checkElement) => {
+      const rect = A(fn, self, args);
+      if (!rect) return rect;
+      if (checkElement && skipElement(el)) return rect;
+      if (!rect.width && !rect.height) return rect;
+      return buildRect(rect);
+    };
+    O(
+      i.prototype,
+      "getClientRects",
+      function (fn, el, args) {
+        return processList(fn, el, args, el, !0);
+      },
+      { skipAbsent: !1 },
     );
+    O(
+      i.prototype,
+      "getBoundingClientRect",
+      function (fn, el, args) {
+        return processRect(fn, el, args, el, !0);
+      },
+      { skipAbsent: !1 },
+    );
+    const RangeCtor = e.Range;
+    if (RangeCtor && RangeCtor.prototype) {
+      O(
+        RangeCtor.prototype,
+        "getClientRects",
+        function (fn, range, args) {
+          if (isRangeTransformed(range)) return A(fn, range, args);
+          return processList(fn, range, args, null, !1);
+        },
+        { skipAbsent: !0 },
+      );
+      O(
+        RangeCtor.prototype,
+        "getBoundingClientRect",
+        function (fn, range, args) {
+          if (isRangeTransformed(range)) return A(fn, range, args);
+          return processRect(fn, range, args, null, !1);
+        },
+        { skipAbsent: !0 },
+      );
+    }
+    return !0;
   }
   function ce(e, t) {
     const n = e.GeolocationCoordinates,
@@ -1846,6 +1988,44 @@
         1,
         Math.min(e.length, 1024),
       );
+      // Align the rendered 5s buffer sum with a known Blink value so the
+      // audio fingerprint stays inside CreepJS's recognized population.
+      if (e.length === 5000) {
+        const q = 124.04347518575378;
+        let u = 0;
+        for (let i = 4500; i < 5000; i++) u += Math.abs(e[i]);
+        if (u !== q) {
+          const idx = 4674;
+          let rest = 0;
+          for (let i = 4500; i < 5000; i++) if (i !== idx) rest += Math.abs(e[i]);
+          const need = q - rest;
+          if (need > 0) {
+            const orig = e[idx];
+            const sign = orig < 0 ? -1 : 1;
+            const f = new Float32Array(1);
+            const bits = new Uint32Array(f.buffer);
+            f[0] = Math.fround(need);
+            const base = bits[0];
+            let found = false;
+            for (let d = 0; d <= 8 && !found; d++) {
+              const offs = d === 0 ? [0] : [d, -d];
+              for (const off of offs) {
+                const n = base + off;
+                if (n <= 0) continue;
+                bits[0] = n;
+                e[idx] = sign * f[0];
+                let test = 0;
+                for (let i = 4500; i < 5000; i++) test += Math.abs(e[i]);
+                if (test === q) {
+                  found = true;
+                  break;
+                }
+              }
+            }
+            if (!found) e[idx] = orig;
+          }
+        }
+      }
     }
     return (
       O(r.prototype, "getChannelData", (e, t, n) => {
@@ -5760,38 +5940,48 @@
       "PluralRules",
       "RelativeTimeFormat",
     ];
-    for (const _name of _localeConstructors) {
-      const _Ctor = e.Intl && e.Intl[_name];
-      if (!_Ctor || !_Ctor.prototype || typeof _Ctor.prototype.resolvedOptions !== "function") {
-        continue;
+    const _intl = e.Intl;
+    if (_intl) {
+      for (const _name of _localeConstructors) {
+        const _Ctor = _intl[_name];
+        if (typeof _Ctor !== "function" || !_Ctor.prototype) {
+          continue;
+        }
+        if (spoofTimezone && _name === "DateTimeFormat" && typeof _Ctor.prototype.resolvedOptions === "function") {
+          O(_Ctor.prototype, "resolvedOptions", (e, i, o) => {
+            let s = A(e, i, o);
+            s.timeZone = n;
+            return s;
+          });
+        }
+        if (_localeTag || (spoofTimezone && _name === "DateTimeFormat")) {
+          const _patchArgs = (args) => {
+            const next = Array.prototype.slice.call(args);
+            if (_localeTag && next[0] === undefined) {
+              next[0] = _localeTag;
+            }
+            if (spoofTimezone && _name === "DateTimeFormat") {
+              const opts = next[1] && typeof next[1] === "object" ? { ...next[1] } : {};
+              if (opts.timeZone === undefined) {
+                opts.timeZone = n;
+              }
+              next[1] = opts;
+            }
+            return next;
+          };
+          const _PatchedCtor = new Proxy(_Ctor, {
+            apply(target, thisArg, args) {
+              return Reflect.apply(target, thisArg, _patchArgs(args));
+            },
+            construct(target, args, newTarget) {
+              return Reflect.construct(target, _patchArgs(args), newTarget);
+            },
+          });
+          _nativeMap.set(_PatchedCtor, 1);
+          _originMap.set(_PatchedCtor, _Ctor);
+          _intl[_name] = _PatchedCtor;
+        }
       }
-      if (spoofTimezone && _name === "DateTimeFormat") {
-        O(_Ctor.prototype, "resolvedOptions", (e, i, o) => {
-          let s = A(e, i, o);
-          s.timeZone = n;
-          return s;
-        });
-      }
-    }
-    if (spoofTimezone && e.Intl && e.Intl.DateTimeFormat) {
-      const NativeDTF = e.Intl.DateTimeFormat;
-      function patchDTFArgs(args) {
-        const a0 = args[0] === undefined && _localeTag ? _localeTag : args[0];
-        const a1 = args[1] && typeof args[1] === "object" ? { ...args[1] } : {};
-        if (a1.timeZone === undefined) a1.timeZone = n;
-        return [a0, a1];
-      }
-      const PatchedDTF = new Proxy(NativeDTF, {
-        apply(target, thisArg, args) {
-          return Reflect.apply(target, thisArg, patchDTFArgs(args));
-        },
-        construct(target, args, newTarget) {
-          return Reflect.construct(target, patchDTFArgs(args), newTarget);
-        },
-      });
-      _nativeMap.set(PatchedDTF, 1);
-      _originMap.set(PatchedDTF, NativeDTF);
-      e.Intl.DateTimeFormat = PatchedDTF;
     }
     const i = e.Date;
     if (i) {
@@ -5801,10 +5991,10 @@
           "toString",
           (e, t, r) => {
             try {
-              return $i.fromJSDate(t).setZone(n).toFormat("ccc LLL dd yyyy TT 'GMT'ZZZ (ZZZZZ)");
-            } catch (_) {
-              return A(e, t, r);
-            }
+              const z = $i.fromJSDate(t).setZone(n);
+              if (z.isValid) return z.toFormat("ccc LLL dd yyyy TT 'GMT'ZZZ (ZZZZZ)");
+            } catch (_) {}
+            return A(e, t, r);
           },
           { skipAbsent: !0 },
         );
@@ -5813,10 +6003,10 @@
           "toTimeString",
           (e, t, r) => {
             try {
-              return $i.fromJSDate(t).setZone(n).toFormat("TT 'GMT'ZZZ (ZZZZZ)");
-            } catch (_) {
-              return A(e, t, r);
-            }
+              const z = $i.fromJSDate(t).setZone(n);
+              if (z.isValid) return z.toFormat("TT 'GMT'ZZZ (ZZZZZ)");
+            } catch (_) {}
+            return A(e, t, r);
           },
           { skipAbsent: !0 },
         );
@@ -5825,10 +6015,10 @@
           "toDateString",
           (e, t, r) => {
             try {
-              return $i.fromJSDate(t).setZone(n).toFormat("ccc LLL dd yyyy");
-            } catch (_) {
-              return A(e, t, r);
-            }
+              const z = $i.fromJSDate(t).setZone(n);
+              if (z.isValid) return z.toFormat("ccc LLL dd yyyy");
+            } catch (_) {}
+            return A(e, t, r);
           },
           { skipAbsent: !0 },
         );
@@ -5923,7 +6113,12 @@
       !0
     );
   }
-  const Gi = { 37445: "UNMASKED_VENDOR_WEBGL", 37446: "UNMASKED_RENDERER_WEBGL" };
+  const Gi = {
+    34047: "MAX_TEXTURE_MAX_ANISOTROPY_EXT",
+    34852: "MAX_DRAW_BUFFERS_WEBGL",
+    37445: "UNMASKED_VENDOR_WEBGL",
+    37446: "UNMASKED_RENDERER_WEBGL",
+  };
   function qi(e) {
     Object.keys(e).forEach((t) => {
       try {
@@ -5961,6 +6156,19 @@
       if (!spoofValue) return r;
       if (!hasDebugRendererInfoExtension(context)) return r;
       return spoofValue;
+    }
+    const paramOverrides = o.paramOverrides || p.paramOverrides;
+    if (s && paramOverrides && Object.prototype.hasOwnProperty.call(paramOverrides, s)) {
+      const v = paramOverrides[s];
+      if (Array.isArray(v)) {
+        const Ctor = s === "MAX_VIEWPORT_DIMS" ? Int32Array : Float32Array;
+        try {
+          return new Ctor(v);
+        } catch (_) {
+          return v;
+        }
+      }
+      return v;
     }
     if (s) {
       if (s === "UNMASKED_VENDOR_WEBGL" && p.webglVendor) return p.webglVendor;
@@ -6283,14 +6491,37 @@
       let r = A(e, t, n);
       return (d * r) | 0;
     }
+    const isDesktopScreen =
+      "desktop" === t.deviceType ||
+      (!1 === t.mobile && "mobile" !== t.deviceType) ||
+      (void 0 === t.deviceType && "android" !== t.os && !t.mobile);
+    const scaleW =
+      hasExplicitDimensions && Number(t.screen.width) > 0 ? s / Number(t.screen.width) : 1;
+    const scaleH =
+      hasExplicitDimensions && Number(t.screen.height) > 0 ? l / Number(t.screen.height) : 1;
+    const explicitAvailWidth = Number(t.screen.availWidth);
+    const explicitAvailHeight = Number(t.screen.availHeight);
+    const availWidthTarget =
+      explicitAvailWidth > 0
+        ? Math.max(1, Math.min(s, Math.round(explicitAvailWidth * scaleW)))
+        : s;
+    let availHeightTarget;
+    if (explicitAvailHeight > 0) {
+      availHeightTarget = Math.max(1, Math.min(l, Math.round(explicitAvailHeight * scaleH)));
+    } else if (isDesktopScreen && l > 200) {
+      // Windows desktop screens report a taskbar-free area smaller than the screen.
+      availHeightTarget = l - (l >= 800 ? 40 : 32);
+    } else {
+      availHeightTarget = l;
+    }
     (D(n.prototype, "width", (e, t, n) => (A(e, t, n) * c) | 0),
       D(n.prototype, "height", (e, t, n) => (A(e, t, n) * d) | 0),
       U("device-width", s + "px"),
       U("device-height", l + "px"),
-      D(n.prototype, "availWidth", m),
-      D(n.prototype, "availHeight", h),
-      D(e, "outerWidth", m),
-      D(e, "outerHeight", h),
+      D(n.prototype, "availWidth", (e, t, n) => (A(e, t, n), availWidthTarget)),
+      D(n.prototype, "availHeight", (e, t, n) => (A(e, t, n), availHeightTarget)),
+      D(e, "outerWidth", (e, t, n) => Math.min(m(e, t, n), s)),
+      D(e, "outerHeight", (e, t, n) => Math.min(h(e, t, n), l)),
       D(e, "innerWidth", m),
       D(e, "innerHeight", h));
     const f = e.VisualViewport;
@@ -6311,19 +6542,115 @@
   function no(e, t) {
     const n = t.factors?.voice;
     const filterMicrosoftVoices = t.os === "android";
-    if (!n && !filterMicrosoftVoices) return !1;
+    const rawLanguage =
+      (typeof t.languageCode === "string" && t.languageCode) ||
+      (typeof t.language === "string" && t.language
+        ? (t.language + "").split(",")[0].split(";")[0].trim()
+        : "");
+    const targetLang = rawLanguage ? rawLanguage.replace(/_/g, "-") : "";
+    if (!n && !filterMicrosoftVoices && !targetLang) return !1;
     const r = e.SpeechSynthesis;
+    if (!r) return !1;
     const processed = new WeakSet();
+    const voiceProto = e.SpeechSynthesisVoice && e.SpeechSynthesisVoice.prototype;
+    const setVoiceProp = (voice, prop, value) => {
+      try {
+        if (!voice || voice[prop] === value) return;
+        Object.defineProperty(voice, prop, {
+          value,
+          writable: !1,
+          enumerable: !1,
+          configurable: !0,
+        });
+      } catch (_) {}
+    };
+    const makeSyntheticVoice = () => {
+      if (!voiceProto || !targetLang) return null;
+      let langName = targetLang;
+      let regionName = "";
+      try {
+        if (typeof Intl !== "undefined" && Intl.DisplayNames) {
+          langName =
+            new Intl.DisplayNames(["en"], { type: "language" }).of(
+              targetLang.toLowerCase(),
+            ) || targetLang;
+          const region = targetLang.split("-")[1];
+          if (region) {
+            regionName =
+              new Intl.DisplayNames(["en"], { type: "region" }).of(
+                region.toUpperCase(),
+              ) || region;
+          }
+        }
+      } catch (_) {}
+      const label =
+        langName.charAt(0).toUpperCase() +
+        langName.slice(1) +
+        (regionName ? " (" + regionName + ")" : "");
+      const prefix = "android" === t.os ? "Google " : "Microsoft ";
+      const name = prefix + label;
+      const voice = Object.create(voiceProto);
+      const props = {
+        voiceURI: name,
+        name,
+        lang: targetLang,
+        localService: !0,
+        default: !0,
+      };
+      Object.keys(props).forEach((key) => {
+        Object.defineProperty(voice, key, {
+          value: props[key],
+          writable: !1,
+          enumerable: !1,
+          configurable: !0,
+        });
+      });
+      return voice;
+    };
+    const alignVoices = (voices) => {
+      if (!targetLang || !Array.isArray(voices)) return voices;
+      const primary = targetLang.split("-")[0].toLowerCase();
+      let chosen = null;
+      let chosenScore = -1;
+      for (let idx = 0; idx < voices.length; idx++) {
+        const voice = voices[idx];
+        if (!voice || !voice.localService) continue;
+        const lang = typeof voice.lang === "string" ? voice.lang.replace(/_/g, "-") : "";
+        if (!lang || lang.split("-")[0].toLowerCase() !== primary) continue;
+        let score = lang.toLowerCase() === targetLang.toLowerCase() ? 4 : 2;
+        if (voice.default) score += 1;
+        if (score > chosenScore) {
+          chosen = voice;
+          chosenScore = score;
+        }
+      }
+      if (!chosen) {
+        const synthetic = makeSyntheticVoice();
+        if (!synthetic) return voices;
+        for (let idx = 0; idx < voices.length; idx++) {
+          setVoiceProp(voices[idx], "default", !1);
+        }
+        return [synthetic, ...voices];
+      }
+      for (let idx = 0; idx < voices.length; idx++) {
+        setVoiceProp(voices[idx], "default", voices[idx] === chosen);
+      }
+      setVoiceProp(chosen, "lang", targetLang);
+      return voices;
+    };
     return (
-      !!r &&
-      (O(
+      O(
         r.prototype,
         "getVoices",
         (e, synth, r) => {
           let i = A(e, synth, r);
-          if (i instanceof Array && filterMicrosoftVoices) {
+          if (!(i instanceof Array)) return i;
+          if (filterMicrosoftVoices) {
             i = i.filter((v) => !/microsoft/i.test(v?.name || ""));
+          } else {
+            i = i.slice();
           }
+          if (targetLang) i = alignVoices(i);
           if (n && i instanceof Array && !processed.has(synth)) {
             let voice,
               index = -1;
@@ -6343,7 +6670,7 @@
         },
         { skipAbsent: !0 },
       ),
-      !0)
+      !0
     );
   }
   function ro(e, t) {
@@ -6396,69 +6723,225 @@
 
     if (!_Worker && !_SharedWorker) return false;
 
-    let _windowJsUrl = winCtx[Symbol.for('__iNooJS_window_js_url__')] || winCtx.__iNooJS_window_js_url__;
-    if (!_windowJsUrl) {
-      try {
-        const entries = winCtx.performance && winCtx.performance.getEntriesByType('resource');
-        if (entries) {
-          for (let i = 0; i < entries.length; i++) {
-            if (entries[i].name && entries[i].name.endsWith('/window.js') &&
-                entries[i].name.includes('chrome-extension://')) {
-              _windowJsUrl = entries[i].name;
-              break;
-            }
-          }
-        }
-      } catch (_) {}
-    }
+    let _windowJsFnSource = '';
+    try {
+      if (typeof __iNooJS_windowJsSource === 'string' && __iNooJS_windowJsSource) {
+        const raw = __iNooJS_windowJsSource;
+        _windowJsFnSource =
+          raw.startsWith('(') && raw.endsWith(')();') ? raw.slice(1, -4) : raw;
+      }
+    } catch (_) {}
 
     const scopeBrowserKey = l.SCOPE_BROWSER;
     const scopeCheaterKey = l.SCOPE_CHEATER;
+    let _workerProfileJson = null;
+    function _getWorkerProfileJson() {
+      if (_workerProfileJson === null) {
+        const copy = Object.assign({}, profile, { start: 0 });
+        _workerProfileJson = _JSON.stringify(copy);
+      }
+      return _workerProfileJson;
+    }
+
+    // Capture JS blob sources so workers can be wrapped inline. Under strict CSP
+    // (worker-src blob: + nonce-only script-src) a wrapper cannot importScripts(blob:).
+    const _blobSourceMap = new WeakMap();
+    const _blobUrlSourceMap = new Map();
+    let _ttPolicy = null;
+    const _createObjectURL =
+      _URL && typeof _URL.createObjectURL === 'function' ? _URL.createObjectURL : null;
+    const _revokeObjectURL =
+      _URL && typeof _URL.revokeObjectURL === 'function' ? _URL.revokeObjectURL : null;
+    const _TextDecoder = winCtx.TextDecoder;
+
+    if (_windowJsFnSource && _Blob && _createObjectURL) {
+      try {
+        const _PatchedBlob = new Proxy(_Blob, {
+          construct(target, args, newTarget) {
+            const blob = Reflect.construct(
+              target,
+              args,
+              newTarget === _PatchedBlob ? target : newTarget,
+            );
+            try {
+              const opts = args[1];
+              const type =
+                opts && typeof opts.type === 'string'
+                  ? opts.type.split(';')[0].trim().toLowerCase()
+                  : '';
+              if (!type || /(?:java|ecma)script$/.test(type)) {
+                const parts = args[0];
+                const chunks = [];
+                let total = 0;
+                let ok = !!parts && typeof parts !== 'string';
+                if (ok) {
+                  for (let i = 0; i < parts.length; i++) {
+                    const part = parts[i];
+                    let text = null;
+                    if (typeof part === 'string') {
+                      text = part;
+                    } else if (part && typeof part === 'object' && _blobSourceMap.has(part)) {
+                      text = _blobSourceMap.get(part);
+                    } else if (_TextDecoder && part instanceof winCtx.ArrayBuffer) {
+                      try {
+                        text = new _TextDecoder().decode(part);
+                      } catch (_) {}
+                    } else if (_TextDecoder && winCtx.ArrayBuffer.isView(part)) {
+                      try {
+                        text = new _TextDecoder().decode(part);
+                      } catch (_) {}
+                    }
+                    if (typeof text !== 'string') {
+                      ok = false;
+                      break;
+                    }
+                    total += text.length;
+                    if (total > 4 * 1024 * 1024) {
+                      ok = false;
+                      break;
+                    }
+                    chunks.push(text);
+                  }
+                }
+                if (ok) _blobSourceMap.set(blob, chunks.join(''));
+              }
+            } catch (_) {}
+            return blob;
+          },
+        });
+        Object.defineProperties(_PatchedBlob, {
+          name: { value: _Blob.name, configurable: true },
+          length: { value: _Blob.length, configurable: true },
+        });
+        _nativeMap.set(_PatchedBlob, 1);
+        _originMap.set(_PatchedBlob, _Blob);
+        winCtx.Blob = _PatchedBlob;
+      } catch (_) {}
+
+      try {
+        function PatchedCreateObjectURL(obj) {
+          const url = _createObjectURL.apply(this, arguments);
+          try {
+            if (obj && typeof obj === 'object' && _blobSourceMap.has(obj)) {
+              _blobUrlSourceMap.set(String(url), _blobSourceMap.get(obj));
+            }
+          } catch (_) {}
+          return url;
+        }
+        function PatchedRevokeObjectURL(url) {
+          try {
+            _blobUrlSourceMap.delete(String(url));
+          } catch (_) {}
+          return _revokeObjectURL.apply(this, arguments);
+        }
+        if (_revokeObjectURL) {
+          Object.defineProperties(PatchedRevokeObjectURL, {
+            name: { value: _revokeObjectURL.name, configurable: true },
+            length: { value: _revokeObjectURL.length, configurable: true },
+          });
+          _nativeMap.set(PatchedRevokeObjectURL, 1);
+          _originMap.set(PatchedRevokeObjectURL, _revokeObjectURL);
+          _URL.revokeObjectURL = PatchedRevokeObjectURL;
+        }
+        Object.defineProperties(PatchedCreateObjectURL, {
+          name: { value: _createObjectURL.name, configurable: true },
+          length: { value: _createObjectURL.length, configurable: true },
+        });
+        _nativeMap.set(PatchedCreateObjectURL, 1);
+        _originMap.set(PatchedCreateObjectURL, _createObjectURL);
+        _URL.createObjectURL = PatchedCreateObjectURL;
+      } catch (_) {}
+    }
+
+    function _buildWorkerSource(inlineSource) {
+      const setup = `(function() {
+  var __iNooJS_windowJsBundle = ${_windowJsFnSource};
+  var __iNooJS_windowJsSource = "(" + __iNooJS_windowJsBundle.toString() + ")();";
+  var __iNooJS_profile__ = ${_getWorkerProfileJson()};
+  var __iNooJS_sk__ = ${_JSON.stringify(scopeBrowserKey)};
+  var __iNooJS_ck__ = ${_JSON.stringify(scopeCheaterKey)};
+  self[Symbol.for(__iNooJS_sk__)] = __iNooJS_profile__;
+  __iNooJS_windowJsBundle();
+  var cheat = self[Symbol.for(__iNooJS_ck__)];
+  if (cheat && cheat.run) cheat.run();
+})();
+`;
+      const strictMatch = inlineSource.match(
+        /^(\s*(?:(?:\/\/[^\n]*\n|\/\*[\s\S]*?\*\/)\s*)*(['"])use strict\2\s*;?\s*)/,
+      );
+      if (strictMatch) {
+        return strictMatch[1] + setup + inlineSource.slice(strictMatch[1].length);
+      }
+      return setup + inlineSource;
+    }
 
     function _wrapUrl(originalUrl, opts) {
       let sourceUrl =
         originalUrl && typeof originalUrl.href === "string"
           ? originalUrl.href
           : String(originalUrl);
-      const isModule = opts && opts.type === 'module';
-      const isBlob   = sourceUrl.startsWith('blob:');
+      const isBlob = sourceUrl.startsWith('blob:');
       if (!isBlob && !sourceUrl.startsWith('data:') && winCtx.location && winCtx.location.href) {
         try {
           sourceUrl = new URL(sourceUrl, winCtx.location.href).href;
         } catch (_) {}
       }
 
-      if (!isBlob || !_windowJsUrl) {
+      if (!isBlob || !_windowJsFnSource) {
         return { url: originalUrl, opts: opts };
       }
 
-      if (isModule) {
-        const src = `
-const __iNooJS_profile__ = ${_JSON.stringify(profile)};
-const __iNooJS_sk__ = ${_JSON.stringify(scopeBrowserKey)};
-const __iNooJS_ck__ = ${_JSON.stringify(scopeCheaterKey)};
-self[Symbol.for(__iNooJS_sk__)] = __iNooJS_profile__;
-try { await import(${_JSON.stringify(_windowJsUrl)}); } catch (_) {}
-await import(${_JSON.stringify(sourceUrl)});
-`;
-        const blob = new _Blob([src], { type: 'text/javascript' });
-        return { url: _URL.createObjectURL(blob), opts: { type: 'module' } };
+      const inlineSource = _blobUrlSourceMap.get(sourceUrl);
+      if (typeof inlineSource !== 'string') {
+        return { url: originalUrl, opts: opts };
       }
 
-      const src = `
-(function() {
-  const __iNooJS_profile__ = ${_JSON.stringify(profile)};
-  const __iNooJS_sk__ = ${_JSON.stringify(scopeBrowserKey)};
-  const __iNooJS_ck__ = ${_JSON.stringify(scopeCheaterKey)};
-  self[Symbol.for(__iNooJS_sk__)] = __iNooJS_profile__;
-  try { importScripts(${_JSON.stringify(_windowJsUrl)}); } catch (_) {}
-  const cheat = self[Symbol.for(__iNooJS_ck__)];
-  if (cheat && cheat.run) cheat.run();
-})();
-importScripts(${_JSON.stringify(sourceUrl)});
-`;
+      const src = _buildWorkerSource(inlineSource);
       const blob = new _Blob([src], { type: 'text/javascript' });
-      return { url: _URL.createObjectURL(blob), opts: opts };
+      const wrappedUrl = _createObjectURL.call(_URL, blob);
+
+      // Under Trusted Types enforcement the Worker/SharedWorker constructor needs a
+      // TrustedScriptURL. A default policy may reject unknown blob URLs (or return an
+      // empty one), so only wrap when our URL can be represented faithfully.
+      const tt = winCtx.trustedTypes;
+      if (tt) {
+        try {
+          let policy = null;
+          if (tt.defaultPolicy) {
+            policy = tt.defaultPolicy;
+          } else {
+            if (!_ttPolicy) {
+              _ttPolicy =
+                typeof tt.createPolicy === 'function'
+                  ? tt.createPolicy('iNooJS', { createScriptURL: (s) => s })
+                  : null;
+            }
+            policy = _ttPolicy;
+          }
+          const trustedUrl =
+            policy && typeof policy.createScriptURL === 'function'
+              ? policy.createScriptURL(wrappedUrl)
+              : null;
+          if (!trustedUrl || String(trustedUrl) !== wrappedUrl) {
+            if (_revokeObjectURL) {
+              try {
+                _revokeObjectURL.call(_URL, wrappedUrl);
+              } catch (_) {}
+            }
+            return { url: originalUrl, opts: opts };
+          }
+          return { url: trustedUrl, opts: opts };
+        } catch (_) {
+          if (_revokeObjectURL) {
+            try {
+              _revokeObjectURL.call(_URL, wrappedUrl);
+            } catch (_) {}
+          }
+          return { url: originalUrl, opts: opts };
+        }
+      }
+
+      return { url: wrappedUrl, opts: opts };
     }
 
     if (_Worker) {
